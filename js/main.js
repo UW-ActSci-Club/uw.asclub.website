@@ -13,7 +13,7 @@ import * as guide from './pages/guide.js';
 import * as checkin from './pages/checkin.js';   // the door QR code opens #checkin/<event-id>
 
 // To add a page: create js/pages/<name>.js exporting render(), add it here, and add a tab in index.html.
-const PAGES = { home, events, resources, programs, guide, execs, account, checkin };
+const PAGES = { home, events, resources, programs, execs, guide, account, checkin };
 let current = 'home';
 let pendingOpen = null;   // day to open once the Events page has rendered
 
