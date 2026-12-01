@@ -26,6 +26,7 @@ All documentation for the UW Actuarial Science Club website lives in this folder
 
 | Date | Change |
 |---|---|
+| 2026-11-30 | Fixed four small issues: the directory year filter now covers every year (grouped 1st to 5th+/Grad); the "three weeks" and "6-digit" comments now match the code (14 days, 8 digits); removed the unused `site.json` fields. |
 | 2026-11-30 | Account changes: execs can flag any account by hand; all profile/directory extras (co-ops, interests, skills, credentials, LinkedIn) are optional and every optional field is labelled "(optional)"; the discount-code request log is no longer termly and the club account can reset it (all, or per code). **Re-run `supabase/schema.sql` after merging.** Old per-term request rows stay until you press Reset once. |
 | 2026-11-30 | Restructured the documentation: the single README became the short README plus these pages. Rewrote the account guide to match the current portal (WUSA trial and flags, discount codes, WUSA file check, door check-in). Added `data/links.json` for key links. Added the contributing guide and the PR and issue templates. Added the missing Supabase setup page. |
 
@@ -59,7 +60,6 @@ Things that are **not yet documented** (or not yet decided) and should be writte
 
 **Cleanups noticed while writing the docs**
 
-- [ ] The unused `site.json` fields listed in the [webmaster guide](webmaster-guide.md#datasitejson): remove them or show them.
-- [ ] The quirks listed at the end of the [account guide](account-guide.md#quirks-and-known-issues) (directory year filter, "three weeks" comments).
+- [ ] The quirks listed at the end of the [account guide](account-guide.md#quirks-and-known-issues) (sign-in code length check, drop-in events, duplicated admin email, and so on).
 - [ ] Move the remaining hard-coded content (the fee, "How membership works" steps) into data files; see [webmaster-guide.md](webmaster-guide.md#content-still-written-in-code).
 - [ ] An automated check on pull requests that every `data/*.json` file is valid, every image path exists, and every `execId` matches. This would catch most webmaster mistakes before they go live.
