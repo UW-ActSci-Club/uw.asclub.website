@@ -688,13 +688,14 @@ end $$;
 -- ------------------------------------------------------------ discount codes (member side)
 -- Codes are stored in the "discountCodes" collection, which only the club account can read.
 -- A paid member sees the list of available codes (names only), and gets the code itself by pressing
--- Request. Every request is logged in "codeRequests" (who, which code, when, how many times).
+-- Request. Every request is logged in "codeRequests" (who, which code, when, how many times). The log is
+-- not tied to a term: the club account clears it by hand from the Admin page (Reset).
 create or replace function public.list_discount_codes(p_term text) returns jsonb
 language sql stable security definer set search_path = public as $$
   select case when app_uid() is null or not app_is_member() or not app_paid_membership(p_term) then '[]'::jsonb else
     coalesce((select jsonb_agg(jsonb_build_object(
         'key', c.id, 'label', c.data ->> 'label', 'note', coalesce(c.data ->> 'note', ''),
-        'requested', exists (select 1 from docs q where q.collection = 'codeRequests' and q.id = c.id || '_' || app_uid() || '_' || p_term))
+        'requested', exists (select 1 from docs q where q.collection = 'codeRequests' and q.data ->> 'key' = c.id and q.data ->> 'uid' = app_uid()))
       order by c.data ->> 'label')
       from docs c where c.collection = 'discountCodes' and c.data -> 'active' = 'true'::jsonb), '[]'::jsonb) end
 $$;
@@ -704,7 +705,7 @@ language plpgsql security definer set search_path = public as $$
 declare
   me text := app_uid();
   c  jsonb;
-  rid text := coalesce(p_key, '') || '_' || coalesce(me, '') || '_' || coalesce(p_term, '');
+  rid text := coalesce(p_key, '') || '_' || coalesce(me, '');   -- one record per member per code; not termly
   u  jsonb;
   stamp text := app_iso(clock_timestamp());
 begin
