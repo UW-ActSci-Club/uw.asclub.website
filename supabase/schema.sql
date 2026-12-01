@@ -83,7 +83,7 @@ $$;
 
 -- Who may sign in to events (check-in): paid members, plus members in their WUSA trial period.
 -- The trial is for members who entered a WUSA confirmation number that is still waiting to be
--- verified. It ends at "verifyBy" (3 weeks after they entered it), and stops at once if the
+-- verified. It ends at "verifyBy" (2 weeks after they entered it), and stops at once if the
 -- membership is flagged. Programs and discount codes still need a fully paid membership.
 create or replace function public.app_event_access(p_term text) returns boolean
 language sql stable security definer set search_path = public as $$
