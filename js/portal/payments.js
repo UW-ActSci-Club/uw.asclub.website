@@ -3,7 +3,7 @@
 // A membership is always in one of these states (see payState):
 //   awaiting     registered, nothing paid yet (cash is paid at the office and an exec marks it)
 //   confirming   the member entered a WUSA confirmation number. They get a TRIAL: they can sign in to events
-//                (not programs or discount codes) until `verifyBy`, three weeks later, which is when an exec
+//                (not programs or discount codes) until `verifyBy`, two weeks later, which is when an exec
 //                checks the payment with WUSA. The trial can only be used once per term (`trialUsed`).
 //   flagged      something needs an exec's review (the same WUSA number is on two accounts, or WUSA could not
 //                find the payment). The trial stops while a membership is flagged.
@@ -28,7 +28,7 @@ export const flagShort = m => ({ 'duplicate-wusa': 'Duplicate', 'wusa-not-found'
 /** 'none' | 'awaiting' | 'confirming' | 'flagged' | 'paid' */
 export const payState = m => !m ? 'none' : m.paid ? 'paid' : m.flagged ? 'flagged' : m.payStatus === 'confirming' ? 'confirming' : 'awaiting';
 
-/** The member is in their WUSA trial: number entered, not flagged, and the 3 weeks haven't run out. */
+/** The member is in their WUSA trial: number entered, not flagged, and the 2 weeks haven't run out. */
 export const trialActive = (m, now = Date.now()) =>
   !!m && !m.paid && !m.flagged && m.payStatus === 'confirming' && !!m.verifyBy && toDate(m.verifyBy) > now;
 
