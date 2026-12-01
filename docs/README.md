@@ -26,6 +26,7 @@ All documentation for the UW Actuarial Science Club website lives in this folder
 
 | Date | Change |
 |---|---|
+| 2026-11-30 | Account changes: execs can flag any account by hand; all profile/directory extras (co-ops, interests, skills, credentials, LinkedIn) are optional and every optional field is labelled "(optional)"; the discount-code request log is no longer termly and the club account can reset it (all, or per code). **Re-run `supabase/schema.sql` after merging.** Old per-term request rows stay until you press Reset once. |
 | 2026-11-30 | Restructured the documentation: the single README became the short README plus these pages. Rewrote the account guide to match the current portal (WUSA trial and flags, discount codes, WUSA file check, door check-in). Added `data/links.json` for key links. Added the contributing guide and the PR and issue templates. Added the missing Supabase setup page. |
 
 ## Documentation backlog
