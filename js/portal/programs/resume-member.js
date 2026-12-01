@@ -28,9 +28,9 @@ export async function render(el, ctx) {
         <small>Google Drive, OneDrive or any link reviewers can open. Choose "view only".</small></div>
       ${fixing ? '' : `
       <div class="field"><label for="r-roles">Roles you're applying for <span class="req">*</span></label><input id="r-roles" name="roles" type="text" maxlength="200"></div>
-      <div class="field"><label for="r-co">Companies you're targeting</label><input id="r-co" name="companies" type="text" maxlength="200"><small>Optional. Reviewers use this to tailor their advice.</small></div>
-      <div class="field"><label for="r-fb">What would you like feedback on?</label><textarea id="r-fb" name="feedbackWanted" maxlength="500"></textarea></div>
-      <div class="field"><label for="r-dl">Application deadline</label><input id="r-dl" name="deadline" type="date"><small>Optional. We'll try to review before this date.</small></div>
+      <div class="field"><label for="r-co">Companies you're targeting <span class="hint">(optional)</span></label><input id="r-co" name="companies" type="text" maxlength="200"><small>Reviewers use this to tailor their advice.</small></div>
+      <div class="field"><label for="r-fb">What would you like feedback on? <span class="hint">(optional)</span></label><textarea id="r-fb" name="feedbackWanted" maxlength="500"></textarea></div>
+      <div class="field"><label for="r-dl">Application deadline <span class="hint">(optional)</span></label><input id="r-dl" name="deadline" type="date"><small>We'll try to review before this date.</small></div>
       <div class="share"><b>Who can open your resume?</b> We store only the link, never the file. The link is shown only to you, the reviewers assigned to it, and execs, and never in the member directory. Who can open the file itself depends on how you shared it, so choose view-only and turn sharing off when your review is done.</div>
       <label class="checkrow"><input type="checkbox" name="consent"> <span>I'm happy for reviewers to read this resume and leave comments.</span></label>`}
       <button class="btn primary" type="submit">${fixing ? 'Save new link' : 'Submit for review'}</button>
