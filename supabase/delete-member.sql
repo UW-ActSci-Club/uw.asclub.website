@@ -1,4 +1,4 @@
--- Delete one person's data and login.  (Account deletion requests: see SUPABASE_SETUP.md, "Deleting someone's data".)
+-- Delete one person's data and login.  (Account deletion requests: see docs/supabase-setup.md, "Deleting someone's data".)
 --
 -- 1. Type the person's email on the line marked  <-- CHANGE THIS
 -- 2. Run it in Supabase > SQL Editor.
