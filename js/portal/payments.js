@@ -39,7 +39,7 @@ export const trialEnded = (m, now = Date.now()) =>
 /** Can this membership sign in to events? (Matches app_event_access in schema.sql.) */
 export const canSignIn = m => !!m && (!!m.paid || trialActive(m));
 
-/** An exec should check this one with WUSA now (the 3 weeks are up). */
+/** An exec should check this one with WUSA now (the 2 weeks are up). */
 export const verifyDue = m => payState(m) === 'confirming' && !!m.verifyBy && toDate(m.verifyBy) <= Date.now();
 
 /** The status badge, for execs (with detail) or members (plain). */
