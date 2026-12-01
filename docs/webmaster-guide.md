@@ -203,7 +203,7 @@ A list of teams, each with `name`, `photo`, and `members`. Each member has `id`,
 | `about`, `aboutListIntro`, `aboutList` | The About card on Home. |
 | `footer` | Footer text. |
 
-**Currently unused** (kept for now, nothing displays them): `opgRegisterUrl`, `facebook`, `linkedin`, `address`, `joinTitle`, `joinSubtitle`, `joinText`. Editing them changes nothing on the site. (Older notes said to update `joinSubtitle` each term; that box no longer exists.)
+Every field in `site.json` is now shown somewhere. The unused ones (`opgRegisterUrl`, `facebook`, `linkedin`, `address`, `joinTitle`, `joinSubtitle`, `joinText`) were removed on 2026-11-30. If the club adds a Facebook or LinkedIn page later, add the field back **and** show it in `js/pages/home.js` in the same PR.
 
 ### `data/links.json`
 
