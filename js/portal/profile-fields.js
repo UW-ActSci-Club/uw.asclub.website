@@ -38,22 +38,22 @@ export function experienceFields(ctx, p = {}) {
   const coops = Array.isArray(p.coops) ? p.coops : [];
   const n = Math.min(MAX_COOPS, Number.isInteger(p.coopCount) ? p.coopCount : coops.length);
   return `
-    <div class="field"><span class="lbl">Interests</span><div class="hint">Select all that apply</div>
+    <div class="field"><span class="lbl">Interests <span class="hint">(optional)</span></span><div class="hint">Select all that apply</div>
       ${chips('interests', ctx.portal.interests, p.interests || [])}
       <input name="otherInterest" type="text" maxlength="100" placeholder="Other (type your own)" aria-label="Other interest" value="${esc(p.otherInterest || '')}" style="margin-top:8px"></div>
-    <div class="field"><label for="f-coopn">Actuarial co-ops so far</label>
+    <div class="field"><label for="f-coopn">Actuarial co-ops so far <span class="hint">(optional)</span></label>
       <select id="f-coopn" name="coopCount" data-coop-count>${coopCountOptions(n)}</select>
       <div data-coop-rows class="coop-rows">${Array.from({ length: n }, (_, i) => coopRow(coops[i], i)).join('')}</div>
-      <small data-coop-hint class="${n ? '' : 'hidden'}">For each co-op: the start month, the company and your role.</small></div>
+      <small data-coop-hint class="${n ? '' : 'hidden'}">Fill in whatever you like for each co-op (start month, company, role). Any part can be left blank.</small></div>
     <div class="field"><label for="f-coop">Other experience <span class="hint">(optional)</span></label>
       <textarea id="f-coop" name="coopExperience" maxlength="1000" placeholder="Research, case competitions, non-actuarial co-ops…">${esc(p.coopExperience || '')}</textarea></div>
-    <div class="field"><span class="lbl">Skills</span><div class="hint">Software and tools you can use</div>
+    <div class="field"><span class="lbl">Skills <span class="hint">(optional)</span></span><div class="hint">Software and tools you can use</div>
       ${chips('skills', ctx.portal.skills, p.skills || [])}</div>`;
 }
 
 export function contactFields(p = {}) {
   return `
-    <div class="field"><label for="f-li">LinkedIn</label><input id="f-li" name="linkedin" type="url" placeholder="https://linkedin.com/in/…" value="${esc(p.linkedin || '')}" maxlength="300"></div>
+    <div class="field"><label for="f-li">LinkedIn <span class="hint">(optional)</span></label><input id="f-li" name="linkedin" type="url" placeholder="https://linkedin.com/in/…" value="${esc(p.linkedin || '')}" maxlength="300"></div>
     <div class="two-f">
       <div class="field"><label for="f-ce">Contact email <span class="hint">(optional)</span></label><input id="f-ce" name="contactEmail" type="email" maxlength="200" placeholder="Shown instead of nothing" value="${esc(p.contactEmail || '')}"></div>
       <div class="field"><label for="f-web">Website or GitHub <span class="hint">(optional)</span></label><input id="f-web" name="website" type="url" maxlength="300" placeholder="https://…" value="${esc(p.website || '')}"></div>
@@ -81,6 +81,7 @@ export { stripUrl };
 /** Turns the form's collected values into clean profile data (call after collect()). */
 export function readProfile(root, d) {
   const first = (d.firstName || '').trim(), last = (d.lastName || '').trim();
+  // Co-ops are optional: a half-filled or empty row is fine.
   const coops = [...root.querySelectorAll('[data-coop-row]')].map(r => {
     const g = k => (r.querySelector(`[data-k=${k}]`)?.value || '').trim();
     return { date: g('date'), company: g('company'), role: g('role') };
@@ -101,8 +102,6 @@ export function validateExtras(x, d) {
   if (d.linkedin && !/^https?:\/\//i.test(d.linkedin)) return 'The LinkedIn link should start with https://';
   if (x.website && !/^https?:\/\//i.test(x.website)) return 'The website link should start with https://';
   if (x.contactEmail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.contactEmail)) return 'That contact email doesn\'t look right.';
-  const bad = x.coops.findIndex(c => (c.company || c.role || c.date) && !(c.company && c.role));
-  if (bad >= 0) return `Co-op ${bad + 1}: please add both the company and your role.`;
   return '';
 }
 
