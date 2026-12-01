@@ -119,7 +119,7 @@ A quick end-to-end check. Use two browsers (or one normal and one private window
   2. Set `v_current` (for example `'winter-2027'`) and `v_keep` on the two lines marked `CHANGE THIS`.
   3. Run it as is. It only **counts** what it would delete (see the Messages tab).
   4. If the numbers look right, change `v_dry_run` to `false` and run it again.
-- **Not removed by that script:** members and their memberships, attendance, directory entries, event sign-ups, mock interview *sessions*, and payment records.
+- **Not removed by that script:** members and their memberships, attendance, directory entries, event sign-ups, mock interview sessions, and payment records.
 - **Nothing automatically deletes inactive members.** A member who stops renewing stays in the system (and shows under "Past members") until they ask to be deleted or an admin removes them. This is an open decision for the club (see [docs/README.md](README.md#documentation-backlog)).
 - **Keep `emailListTerms` in `portal.json` and `v_keep` in the purge script the same.** The mentorship tab tells execs that pairings are cleared after the same number of terms as the email list.
 
