@@ -61,8 +61,8 @@ export async function render(root, ctx) {
       return `<div class="pcard"><div class="hd"><span class="av">${esc(initials(m.name))}</span>
         <div><span class="nm">${esc(m.name)} ${m.isMentor ? '<span class="badge b-ok">Mentor</span>' : ''}</span><span class="yr">${esc(m.year)}</span></div></div>
         ${(m.interests?.length || m.otherInterest) ? `<div class="tags">${[...(m.interests || []), ...(m.otherInterest ? [m.otherInterest] : [])].map(i => `<span class="chip2 static">${esc(i)}</span>`).join('')}</div>` : ''}
-        ${m.coops?.length ? `<p style="margin-bottom:0"><b>Actuarial co-ops (${m.coops.length}):</b></p><ul class="coops">${m.coops.map(c => `<li>${esc(coopLine(c))}</li>`).join('')}</ul>` : ''}
-        ${m.coopExperience ? `<p><b>${m.coops?.length ? 'Other experience' : 'Experience'}:</b> ${esc(m.coopExperience)}</p>` : ''}
+        ${m.coops?.some(c => coopLine(c)) ? `<p style="margin-bottom:0"><b>Actuarial co-ops (${m.coops.length}):</b></p><ul class="coops">${m.coops.filter(c => coopLine(c)).map(c => `<li>${esc(coopLine(c))}</li>`).join('')}</ul>` : ''}
+        ${m.coopExperience ? `<p><b>${m.coops?.some(c => coopLine(c)) ? 'Other experience' : 'Experience'}:</b> ${esc(m.coopExperience)}</p>` : ''}
         ${m.skills?.length ? `<p style="margin-bottom:0"><b>Skills:</b> ${m.skills.map(esc).join(', ')}</p>` : ''}
         ${/^https?:\/\//i.test(m.linkedin || '') ? `<p><a href="${esc(m.linkedin)}" target="_blank" rel="noopener noreferrer">${esc(stripUrl(m.linkedin))}</a></p>` : ''}
         ${/^https?:\/\//i.test(m.website || '') ? `<p><a href="${esc(m.website)}" target="_blank" rel="noopener noreferrer">${esc(stripUrl(m.website))}</a></p>` : ''}
