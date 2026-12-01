@@ -1,4 +1,4 @@
-// Passwordless sign-in: we email a 6-digit code; typing it in signs the person in.
+// Passwordless sign-in: we email a 8-digit code; typing it in signs the person in.
 // (A code works better than a link here: university email security often opens links
 // automatically, which uses them up, and a code works on any device.)
 import { supabase } from './supabase.js';

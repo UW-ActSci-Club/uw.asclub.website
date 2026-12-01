@@ -4,7 +4,7 @@ import { F, col, ref, list, read, watch, where, batch, stamp } from '../db.js';
 import { esc, fresh, acts, bindWidgets, collect, badge, toast, toggle, toDate, fmtDay, fmtTime } from '../ui.js';
 import { termId, termLabel, labelFromId } from '../terms.js';
 import { loadPeople, paymentPanel, bindPayment } from '../members.js';
-import { validatePayment, addPaid, addUnpaid, addRenewalPaid, addWusaNotFound, addClearFlag, addDuplicateFlags, checkDuplicates, payBadge, payState, verifyDue, flagText } from '../payments.js';
+import { validatePayment, addPaid, addUnpaid, addRenewalPaid, addWusaNotFound, addManualFlag, addClearFlag, addDuplicateFlags, checkDuplicates, payBadge, payState, verifyDue, flagText } from '../payments.js';
 import { coopLine, stripUrl } from '../profile-fields.js';
 import { parseCsv, wusaRows, reconcile, RECENT_DAYS } from '../wusa-csv.js';
 
@@ -91,8 +91,9 @@ export async function render(root, ctx) {
       <div style="margin-bottom:12px"><div class="lbl">Events attended</div>${atts.length
         ? `<ul class="att">${atts.sort((a, b) => (toDate(b.at) || 0) - (toDate(a.at) || 0)).map(a => `<li style="padding:5px 0"><span class="ck">✓</span><div>${esc(a.eventTitle || a.eventId)}<small>${esc(fmtDay(toDate(a.at)))} · ${a.method === 'exec' ? 'Marked by ' + esc(a.by || 'an exec') : a.method === 'qr' ? 'Signed in with the door code' : 'Signed in on phone'}</small></div></li>`).join('')}</ul>`
         : '<p class="hint" style="margin:0">None yet.</p>'}</div>
-      ${m?.flagged ? `<div class="alert err" style="margin-bottom:12px"><b>Flagged: ${esc(flagText(m))}</b>${m.flaggedAt ? `<small>Since ${esc(fmtDay(toDate(m.flaggedAt)))}</small>` : ''}
+      ${m?.flagged ? `<div class="alert err" style="margin-bottom:12px"><b>Flagged: ${esc(flagText(m))}</b>${pay?.flagNote ? `<small>Note: ${esc(pay.flagNote)}</small>` : ''}${m.flaggedAt ? `<small>Since ${esc(fmtDay(toDate(m.flaggedAt)))}</small>` : ''}
           <a href="#" data-act="clearflag" class="btn sm" style="margin-top:8px">Clear flag</a></div>` : ''}
+      ${m && !m.flagged ? '<div style="margin-bottom:12px"><button class="btn sm" type="button" data-act="manualflag">Flag this account for review</button></div>' : ''}
       ${st === 'confirming' || (st === 'flagged' && pay?.wusaNumber) ? `<div class="pay-info card" style="padding:12px;margin-bottom:12px"><div class="sec-h">WUSA payment to verify <span class="only">Execs only</span></div>
           <dl class="kv"><dt>Number</dt><dd>${esc(pay?.wusaNumber || '(none)')}</dd>${m.wusaSubmittedAt ? `<dt>Entered</dt><dd>${esc(fmtDay(toDate(m.wusaSubmittedAt)))}</dd>` : ''}
           ${m.verifyBy ? `<dt>Check with WUSA by</dt><dd>${esc(fmtDay(toDate(m.verifyBy)))}${verifyDue(m) ? ' <b>(due now)</b>' : ''}</dd>` : ''}</dl>
@@ -196,6 +197,11 @@ export async function render(root, ctx) {
     async wusano() {
       if (!confirm('Flag this payment because WUSA could not find it? Their event sign-in is paused until it is sorted out.')) return;
       const b = batch(); addWusaNotFound(b, { uid: selected, termId: tid }); await b.commit(); toast('Flagged.');
+    },
+    async manualflag() {
+      const note = prompt('Flag this account for review. Add a short note for other execs (optional). Only execs can see it:', '');
+      if (note === null) return;
+      const b = batch(); addManualFlag(b, { uid: selected, termId: tid, note }); await b.commit(); toast('Flagged.');
     },
     async clearflag() {
       const b = batch(); addClearFlag(b, { uid: selected, termId: tid }); await b.commit(); toast('Flag cleared.');

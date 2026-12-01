@@ -11,14 +11,14 @@ const get = async name => {
 };
 
 export async function loadData() {
-  const [site, keyDates, events, officeHours, execTeams, resources, programs, portal, guide] = await Promise.all([
+  const [site, keyDates, events, officeHours, execTeams, resources, programs, portal, guide, links] = await Promise.all([
     get('site'), get('key-dates'), get('events'), get('office-hours'),
-    get('execs'), get('resources'), get('programs'), get('portal'), get('guide')
+    get('execs'), get('resources'), get('programs'), get('portal'), get('guide'), get('links')
   ]);
   // Check-in, attendance and event sign-up all identify an event by its id. Use the one in events.json if there
   // is one, otherwise make a stable one from the title and date.
   events.forEach(e => { e.id ||= defaultEventId(e); });
-  Object.assign(store, { site, keyDates, events, officeHours, execTeams, resources, programs, portal, guide });
+  Object.assign(store, { site, keyDates, events, officeHours, execTeams, resources, programs, portal, guide, links });
 
   // office-hours.json only stores exec ids; join them to the exec details
   const execById = {};
@@ -62,6 +62,13 @@ export function officeHoursOn(date) {
   const out = [];
   store.ohPeople.forEach(p => p.officeHours.forEach(s => { if (s.day === date.getDay()) out.push({ p, s }); }));
   return out.sort((a, b) => a.s.start.localeCompare(b.s.start));
+}
+
+/** A key link from data/links.json, by its key (for example "wusa"). A missing key is reported in the console. */
+export function link(key) {
+  const l = store.links?.[key];
+  if (!l?.url) console.warn(`data/links.json: no link called "${key}"`);
+  return l?.url || '#';
 }
 
 /** Calendar items (key dates + events) covering a "YYYY-MM-DD" day. */

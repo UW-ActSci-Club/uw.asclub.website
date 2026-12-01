@@ -16,7 +16,7 @@ const deadlineText = d => {
 };
 
 function questionField(q, val) {
-  const name = `q_${q.id}`, lbl = `${esc(q.label)}${q.required ? ' <span class="req">*</span>' : ''}`;
+  const name = `q_${q.id}`, lbl = `${esc(q.label)}${q.required ? ' <span class="req">*</span>' : ' <span class="hint">(optional)</span>'}`;
   if (q.type === 'yesno') return `<div class="field"><span class="lbl">${lbl}</span>${seg(name, [['Yes', 'Yes'], ['No', 'No']], val ?? null)}</div>`;
   if (q.type === 'choice') return `<div class="field"><label>${lbl}</label><select name="${name}"><option value="">Choose…</option>${q.options.map(o => `<option ${o === val ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></div>`;
   if (q.type === 'checkbox') return `<div class="field"><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" name="${name}" ${val ? 'checked' : ''}> <span>${lbl}</span></label></div>`;

@@ -1,12 +1,11 @@
 // Club account only: who is an exec, reviewer ratings, and account-deletion requests.
 import { F, col, ref, list, stamp } from '../db.js';
-import { labelFromId } from '../terms.js';
 import { esc, fresh, acts, bindWidgets, toggle, toast, toDate, fmtDay, starText } from '../ui.js';
 import { isMemberEmail } from '../config.js';
 
 export async function render(root, ctx) {
   const v = fresh(root); bindWidgets(v);
-  const [users, execs, ratings, dels, codes, reqs] = await Promise.all([list(col('users')), list(col('execs')), list(col('ratings')), list(col('deletionRequests')),
+  let [users, execs, ratings, dels, codes, reqs] = await Promise.all([list(col('users')), list(col('execs')), list(col('ratings')), list(col('deletionRequests')),
     list(col('discountCodes')).catch(() => []), list(col('codeRequests')).catch(() => [])]);   // the code tables only exist after the latest schema.sql
   const isExec = new Set(execs.map(e => e.id));
   let q = '';
@@ -45,11 +44,11 @@ export async function render(root, ctx) {
             <div class="field"><label for="cn">Note for members <span class="hint">(optional)</span></label><input id="cn" name="note" maxlength="400" placeholder="25% off Practice, 50% off Learn Lite + Practice…"></div>
             <div><button class="btn sm" type="submit">Save code</button> <small>Using an existing name replaces that code.</small></div></form></section>
         <section class="card"><div class="sec-h">Code requests</div>
-          <div class="tw"><table class="m"><thead><tr><th>Member</th><th>Code</th><th>Term</th><th>Times</th><th>Last</th></tr></thead><tbody>
-            ${reqs.sort((a, b) => (toDate(b.lastAt) || 0) - (toDate(a.lastAt) || 0)).map(r => `<tr><td><b>${esc(r.name || '')}</b><small>${esc(r.email || '')}</small></td><td>${esc(r.label || r.key || '')}</td><td>${esc(labelFromId(r.termId))}</td><td>${esc(r.count || 1)}</td><td class="hint">${esc(fmtDay(toDate(r.lastAt)))}</td></tr>`).join('') || '<tr><td colspan="5" class="hint">No requests yet.</td></tr>'}</tbody></table></div></section>
+          <p class="hint" style="margin-top:-4px">Who has requested each code, and how many times. This log is not tied to a term: it keeps counting until you reset it.</p>
+          <div id="reqs"></div></section>
         <section class="card"><div class="sec-h">Account deletion requests</div>
           ${dels.length ? `<table class="m"><tbody>${dels.map(d => `<tr data-id="${esc(d.id)}"><td><b>${esc(d.name || '')}</b><small>${esc(d.email)} · asked ${esc(fmtDay(toDate(d.at)))}</small></td><td style="text-align:right"><a href="#" class="btn sm" data-act="deldone">Mark done</a></td></tr>`).join('')}</tbody></table>
-          <p class="hint" style="margin:10px 0 0">To delete someone: remove their records in the Supabase dashboard (SQL Editor), then press "Mark done". SUPABASE_SETUP.md has the exact steps.</p>` : '<p class="hint" style="margin:0">None right now.</p>'}</section>
+          <p class="hint" style="margin:10px 0 0">To delete someone: remove their records in the Supabase dashboard (SQL Editor), then press "Mark done". docs/supabase-setup.md has the exact steps.</p>` : '<p class="hint" style="margin:0">None right now.</p>'}</section>
       </div></div>`;
 
   function drawExecs() {
@@ -85,9 +84,16 @@ export async function render(root, ctx) {
   const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
   const drawCodes = () => {
     v.querySelector('#codes').innerHTML = codes.length ? `<table class="m"><tbody>${codes.map(c => `<tr data-id="${esc(c.id)}"><td><b>${esc(c.label)}</b> ${c.active ? '' : '<span class="badge b-exp">Off</span>'}<small><code>${esc(c.code)}</code>${c.note ? ' · ' + esc(c.note) : ''}</small></td>
-        <td style="text-align:right;white-space:nowrap"><a href="#" class="btn sm" data-act="codetoggle">${c.active ? 'Turn off' : 'Turn on'}</a> <a href="#" class="btn sm" data-act="codedel">Delete</a></td></tr>`).join('')}</tbody></table>` : '<p class="hint" style="margin:0">No codes yet.</p>';
+        <td style="text-align:right;white-space:nowrap"><a href="#" class="btn sm" data-act="codetoggle">${c.active ? 'Turn off' : 'Turn on'}</a> <a href="#" class="btn sm" data-act="resetcode">Reset requests</a> <a href="#" class="btn sm" data-act="codedel">Delete</a></td></tr>`).join('')}</tbody></table>` : '<p class="hint" style="margin:0">No codes yet.</p>';
   };
   drawCodes();
+  const drawReqs = () => {
+    const rows = reqs.slice().sort((a, b) => (toDate(b.lastAt) || 0) - (toDate(a.lastAt) || 0));
+    v.querySelector('#reqs').innerHTML = `<div class="tw"><table class="m"><thead><tr><th>Member</th><th>Code</th><th>Times</th><th>First</th><th>Last</th></tr></thead><tbody>
+      ${rows.map(r => `<tr><td><b>${esc(r.name || '')}</b><small>${esc(r.email || '')}</small></td><td>${esc(r.label || r.key || '')}</td><td>${esc(r.count || 1)}</td><td class="hint">${esc(fmtDay(toDate(r.firstAt)))}</td><td class="hint">${esc(fmtDay(toDate(r.lastAt)))}</td></tr>`).join('') || '<tr><td colspan="5" class="hint">No requests yet.</td></tr>'}</tbody></table></div>
+      ${rows.length ? `<div style="margin-top:10px"><a href="#" class="btn sm" data-act="resetreqs">Reset the whole log</a></div>` : ''}`;
+  };
+  drawReqs();
   v.querySelector('#addcode').addEventListener('submit', async e => {
     e.preventDefault();
     const f = e.target, label = f.label.value.trim(), code = f.code.value.trim(), note = f.note.value.trim(), id = slug(label);
@@ -97,7 +103,19 @@ export async function render(root, ctx) {
     const i = codes.findIndex(c => c.id === id); if (i >= 0) codes[i] = { id, ...doc }; else codes.push({ id, ...doc });
     f.reset(); drawCodes(); toast('Code saved.');
   });
+  // Clearing the log only deletes request records; members can then request the code again.
+  async function clearReqs(list2, what) {
+    if (!list2.length) return toast('Nothing to reset.');
+    if (!confirm(`Reset ${what}? This deletes ${list2.length} request record${list2.length === 1 ? '' : 's'} (who asked and how many times). It can't be undone, and members will be able to request the code again.`)) return;
+    await Promise.all(list2.map(r => F.deleteDoc(ref('codeRequests', r.id))));
+    const gone = new Set(list2.map(r => r.id)); reqs = reqs.filter(r => !gone.has(r.id)); drawReqs(); toast('Request log reset.');
+  }
   acts(v, {
+    resetreqs() { return clearReqs(reqs, 'the whole request log'); },
+    resetcode(el) {
+      const c = codes.find(x => x.id === el.closest('tr').dataset.id);
+      return clearReqs(reqs.filter(r => r.key === c.id), `the requests for "${c.label}"`);
+    },
     async codetoggle(el) {
       const c = codes.find(x => x.id === el.closest('tr').dataset.id);
       await F.updateDoc(ref('discountCodes', c.id), { active: !c.active }); c.active = !c.active; drawCodes();

@@ -63,7 +63,8 @@
       "bullets": [
         "Cash: pay at the club office or to an exec at an event. Your account shows Awaiting payment until they mark you as paid, which usually takes a moment.",
         "WUSA: pay through WUSA, then enter the 6-digit confirmation number from your receipt under My membership. Your account shows Awaiting confirmation, and you can join events right away while we verify the payment."
-      ]
+      ],
+      "linkKeys": ["wusa"]
     },
     {
       "id": "verification",

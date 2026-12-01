@@ -83,7 +83,7 @@ $$;
 
 -- Who may sign in to events (check-in): paid members, plus members in their WUSA trial period.
 -- The trial is for members who entered a WUSA confirmation number that is still waiting to be
--- verified. It ends at "verifyBy" (3 weeks after they entered it), and stops at once if the
+-- verified. It ends at "verifyBy" (2 weeks after they entered it), and stops at once if the
 -- membership is flagged. Programs and discount codes still need a fully paid membership.
 create or replace function public.app_event_access(p_term text) returns boolean
 language sql stable security definer set search_path = public as $$
@@ -611,7 +611,7 @@ $$;
 --   1. their membership becomes "awaiting confirmation" (the event trial period), and the trial is marked used;
 --   2. the number is checked against every other number on file. If it was used before, BOTH accounts are
 --      flagged (the flag suspends the trial; an exec reviews it);
---   3. verifyBy is set to three weeks from now. That is when an exec should check the payment with WUSA
+--   3. verifyBy is set to two weeks from now. That is when an exec should check the payment with WUSA
 --      (and when the trial ends if nobody has confirmed it);
 --   4. the number is saved in the private payments record, which only execs can read.
 -- It has to be a function rather than a normal write because members cannot read other people's payments
@@ -688,13 +688,14 @@ end $$;
 -- ------------------------------------------------------------ discount codes (member side)
 -- Codes are stored in the "discountCodes" collection, which only the club account can read.
 -- A paid member sees the list of available codes (names only), and gets the code itself by pressing
--- Request. Every request is logged in "codeRequests" (who, which code, when, how many times).
+-- Request. Every request is logged in "codeRequests" (who, which code, when, how many times). The log is
+-- not tied to a term: the club account clears it by hand from the Admin page (Reset).
 create or replace function public.list_discount_codes(p_term text) returns jsonb
 language sql stable security definer set search_path = public as $$
   select case when app_uid() is null or not app_is_member() or not app_paid_membership(p_term) then '[]'::jsonb else
     coalesce((select jsonb_agg(jsonb_build_object(
         'key', c.id, 'label', c.data ->> 'label', 'note', coalesce(c.data ->> 'note', ''),
-        'requested', exists (select 1 from docs q where q.collection = 'codeRequests' and q.id = c.id || '_' || app_uid() || '_' || p_term))
+        'requested', exists (select 1 from docs q where q.collection = 'codeRequests' and q.data ->> 'key' = c.id and q.data ->> 'uid' = app_uid()))
       order by c.data ->> 'label')
       from docs c where c.collection = 'discountCodes' and c.data -> 'active' = 'true'::jsonb), '[]'::jsonb) end
 $$;
@@ -704,7 +705,7 @@ language plpgsql security definer set search_path = public as $$
 declare
   me text := app_uid();
   c  jsonb;
-  rid text := coalesce(p_key, '') || '_' || coalesce(me, '') || '_' || coalesce(p_term, '');
+  rid text := coalesce(p_key, '') || '_' || coalesce(me, '');   -- one record per member per code; not termly
   u  jsonb;
   stamp text := app_iso(clock_timestamp());
 begin

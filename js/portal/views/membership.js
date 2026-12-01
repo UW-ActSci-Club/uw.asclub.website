@@ -62,7 +62,7 @@ function credentialsField(ctx, p = {}) {
       <div class="cred-box" data-cred-widget>
         <div class="cred-top">
           <div>
-            <span class="lbl">Credentials &amp; Exams</span>
+            <span class="lbl">Credentials &amp; Exams <span class="hint">(optional)</span></span>
             <div class="hint">Highlight your earned credentials and completed exams</div>
           </div>
         </div>
@@ -189,7 +189,7 @@ function detailsFields(ctx, p = {}) {
       <div class="field"><span class="lbl">Work term status <span class="req">*</span></span>${seg('workTerm', [['study', 'On study'], ['coop', 'On co-op']], p.workTerm || 'study')}</div>
     </div>
     ${programField(ctx, p)}
-    <div class="field"><label for="f-diet">Dietary restrictions</label>
+    <div class="field"><label for="f-diet">Dietary restrictions <span class="hint">(optional)</span></label>
       <textarea id="f-diet" name="dietary" maxlength="300">${esc(p.dietary || '')}</textarea><small>Used for event food orders.</small></div>`;
 }
 

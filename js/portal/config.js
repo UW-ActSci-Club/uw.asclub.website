@@ -1,6 +1,6 @@
 // ============================================================================
 // MEMBER PORTAL SETTINGS
-// Fill these in after you create your Supabase project (see SUPABASE_SETUP.md).
+// Fill these in after you create your Supabase project (see docs/supabase-setup.md).
 // None of this is secret: Supabase designs the project URL and the public key
 // to be visible in the page. Your data is protected by the rules in
 // supabase/schema.sql, not by hiding these values.

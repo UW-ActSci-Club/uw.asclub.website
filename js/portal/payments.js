@@ -3,7 +3,7 @@
 // A membership is always in one of these states (see payState):
 //   awaiting     registered, nothing paid yet (cash is paid at the office and an exec marks it)
 //   confirming   the member entered a WUSA confirmation number. They get a TRIAL: they can sign in to events
-//                (not programs or discount codes) until `verifyBy`, three weeks later, which is when an exec
+//                (not programs or discount codes) until `verifyBy`, two weeks later, which is when an exec
 //                checks the payment with WUSA. The trial can only be used once per term (`trialUsed`).
 //   flagged      something needs an exec's review (the same WUSA number is on two accounts, or WUSA could not
 //                find the payment). The trial stops while a membership is flagged.
@@ -21,14 +21,14 @@ export const FLAG_REASONS = {
   'duplicate-wusa': 'The same WUSA confirmation number is on another account',
   'wusa-not-found': 'Unverified: this payment could not be found in WUSA\'s records'
 };
-export const flagText = m => FLAG_REASONS[m?.flagReason] || 'Flagged for review';
+export const flagText = m => m?.flagReason === 'manual' ? 'Flagged by an exec' : FLAG_REASONS[m?.flagReason] || 'Flagged for review';
 /** Short label for the exec badges: "Flag: Duplicate" / "Flag: Unverified". */
-export const flagShort = m => ({ 'duplicate-wusa': 'Duplicate', 'wusa-not-found': 'Unverified' }[m?.flagReason] || 'Flagged');
+export const flagShort = m => ({ 'duplicate-wusa': 'Duplicate', 'wusa-not-found': 'Unverified', manual: 'Manual' }[m?.flagReason] || 'Flagged');
 
 /** 'none' | 'awaiting' | 'confirming' | 'flagged' | 'paid' */
 export const payState = m => !m ? 'none' : m.paid ? 'paid' : m.flagged ? 'flagged' : m.payStatus === 'confirming' ? 'confirming' : 'awaiting';
 
-/** The member is in their WUSA trial: number entered, not flagged, and the 3 weeks haven't run out. */
+/** The member is in their WUSA trial: number entered, not flagged, and the 2 weeks haven't run out. */
 export const trialActive = (m, now = Date.now()) =>
   !!m && !m.paid && !m.flagged && m.payStatus === 'confirming' && !!m.verifyBy && toDate(m.verifyBy) > now;
 
@@ -39,7 +39,7 @@ export const trialEnded = (m, now = Date.now()) =>
 /** Can this membership sign in to events? (Matches app_event_access in schema.sql.) */
 export const canSignIn = m => !!m && (!!m.paid || trialActive(m));
 
-/** An exec should check this one with WUSA now (the 3 weeks are up). */
+/** An exec should check this one with WUSA now (the 2 weeks are up). */
 export const verifyDue = m => payState(m) === 'confirming' && !!m.verifyBy && toDate(m.verifyBy) <= Date.now();
 
 /** The status badge, for execs (with detail) or members (plain). */
@@ -115,11 +115,18 @@ export function addWusaNotFound(b, { uid, termId }) {
   b.update(ref('memberships', id), { flagged: true, flagReason: 'wusa-not-found', flaggedAt: stamp() });
   b.set(ref('payments', id), { history: historyEntry('flagged: WUSA could not find this payment') }, { merge: true });
 }
+/** An exec flags any account by hand, with an optional note (execs only see the note). */
+export function addManualFlag(b, { uid, termId, note = '' }) {
+  const id = `${uid}_${termId}`, n = String(note).trim().slice(0, 200);
+  b.update(ref('memberships', id), { flagged: true, flagReason: 'manual', flaggedAt: stamp() });
+  // The note goes on the execs-only payment record, so the member can't read it.
+  b.set(ref('payments', id), { flagNote: n || F.deleteField(), history: historyEntry('flagged by an exec' + (n ? ': ' + n : '')) }, { merge: true });
+}
 /** An exec has looked into a flag and is happy. */
 export function addClearFlag(b, { uid, termId }) {
   const id = `${uid}_${termId}`;
   b.update(ref('memberships', id), { flagged: false, flagReason: F.deleteField(), flaggedAt: F.deleteField() });
-  b.set(ref('payments', id), { history: historyEntry('flag cleared') }, { merge: true });
+  b.set(ref('payments', id), { flagNote: F.deleteField(), history: historyEntry('flag cleared') }, { merge: true });
 }
 
 /** Other payment records that already use this WUSA number (execs can read payments). */
