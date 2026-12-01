@@ -611,7 +611,7 @@ $$;
 --   1. their membership becomes "awaiting confirmation" (the event trial period), and the trial is marked used;
 --   2. the number is checked against every other number on file. If it was used before, BOTH accounts are
 --      flagged (the flag suspends the trial; an exec reviews it);
---   3. verifyBy is set to three weeks from now. That is when an exec should check the payment with WUSA
+--   3. verifyBy is set to two weeks from now. That is when an exec should check the payment with WUSA
 --      (and when the trial ends if nobody has confirmed it);
 --   4. the number is saved in the private payments record, which only execs can read.
 -- It has to be a function rather than a normal write because members cannot read other people's payments
