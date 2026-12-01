@@ -21,9 +21,9 @@ export const FLAG_REASONS = {
   'duplicate-wusa': 'The same WUSA confirmation number is on another account',
   'wusa-not-found': 'Unverified: this payment could not be found in WUSA\'s records'
 };
-export const flagText = m => FLAG_REASONS[m?.flagReason] || 'Flagged for review';
+export const flagText = m => m?.flagReason === 'manual' ? 'Flagged by an exec' : FLAG_REASONS[m?.flagReason] || 'Flagged for review';
 /** Short label for the exec badges: "Flag: Duplicate" / "Flag: Unverified". */
-export const flagShort = m => ({ 'duplicate-wusa': 'Duplicate', 'wusa-not-found': 'Unverified' }[m?.flagReason] || 'Flagged');
+export const flagShort = m => ({ 'duplicate-wusa': 'Duplicate', 'wusa-not-found': 'Unverified', manual: 'Manual' }[m?.flagReason] || 'Flagged');
 
 /** 'none' | 'awaiting' | 'confirming' | 'flagged' | 'paid' */
 export const payState = m => !m ? 'none' : m.paid ? 'paid' : m.flagged ? 'flagged' : m.payStatus === 'confirming' ? 'confirming' : 'awaiting';
@@ -115,11 +115,18 @@ export function addWusaNotFound(b, { uid, termId }) {
   b.update(ref('memberships', id), { flagged: true, flagReason: 'wusa-not-found', flaggedAt: stamp() });
   b.set(ref('payments', id), { history: historyEntry('flagged: WUSA could not find this payment') }, { merge: true });
 }
+/** An exec flags any account by hand, with an optional note (execs only see the note). */
+export function addManualFlag(b, { uid, termId, note = '' }) {
+  const id = `${uid}_${termId}`, n = String(note).trim().slice(0, 200);
+  b.update(ref('memberships', id), { flagged: true, flagReason: 'manual', flaggedAt: stamp() });
+  // The note goes on the execs-only payment record, so the member can't read it.
+  b.set(ref('payments', id), { flagNote: n || F.deleteField(), history: historyEntry('flagged by an exec' + (n ? ': ' + n : '')) }, { merge: true });
+}
 /** An exec has looked into a flag and is happy. */
 export function addClearFlag(b, { uid, termId }) {
   const id = `${uid}_${termId}`;
   b.update(ref('memberships', id), { flagged: false, flagReason: F.deleteField(), flaggedAt: F.deleteField() });
-  b.set(ref('payments', id), { history: historyEntry('flag cleared') }, { merge: true });
+  b.set(ref('payments', id), { flagNote: F.deleteField(), history: historyEntry('flag cleared') }, { merge: true });
 }
 
 /** Other payment records that already use this WUSA number (execs can read payments). */
