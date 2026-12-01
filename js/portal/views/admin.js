@@ -49,7 +49,7 @@ export async function render(root, ctx) {
             ${reqs.sort((a, b) => (toDate(b.lastAt) || 0) - (toDate(a.lastAt) || 0)).map(r => `<tr><td><b>${esc(r.name || '')}</b><small>${esc(r.email || '')}</small></td><td>${esc(r.label || r.key || '')}</td><td>${esc(labelFromId(r.termId))}</td><td>${esc(r.count || 1)}</td><td class="hint">${esc(fmtDay(toDate(r.lastAt)))}</td></tr>`).join('') || '<tr><td colspan="5" class="hint">No requests yet.</td></tr>'}</tbody></table></div></section>
         <section class="card"><div class="sec-h">Account deletion requests</div>
           ${dels.length ? `<table class="m"><tbody>${dels.map(d => `<tr data-id="${esc(d.id)}"><td><b>${esc(d.name || '')}</b><small>${esc(d.email)} · asked ${esc(fmtDay(toDate(d.at)))}</small></td><td style="text-align:right"><a href="#" class="btn sm" data-act="deldone">Mark done</a></td></tr>`).join('')}</tbody></table>
-          <p class="hint" style="margin:10px 0 0">To delete someone: remove their records in the Supabase dashboard (SQL Editor), then press "Mark done". SUPABASE_SETUP.md has the exact steps.</p>` : '<p class="hint" style="margin:0">None right now.</p>'}</section>
+          <p class="hint" style="margin:10px 0 0">To delete someone: remove their records in the Supabase dashboard (SQL Editor), then press "Mark done". docs/supabase-setup.md has the exact steps.</p>` : '<p class="hint" style="margin:0">None right now.</p>'}</section>
       </div></div>`;
 
   function drawExecs() {
