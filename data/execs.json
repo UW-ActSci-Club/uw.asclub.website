@@ -1,18 +1,18 @@
 [
-  {"name": "Presidents", "photo": null, "members": [
-    {"id": "deeksha-khullar", "name": "Deeksha Khullar", "role": "President", "year": "3B", "program": "Statistics & Actuarial Science", "photo": null}]},
-  {"name": "Events", "photo": null, "members": [
-    {"id": "wendy-yang", "name": "Wendy Yang", "role": "Vice President Events", "year": "4A", "program": "Actuarial Science & Statistics", "photo": null},
-    {"id": "praneeth-balasubramanian", "name": "Praneeth Balasubramanian", "role": "Events Coordinator", "year": "2A", "program": "Actuarial Science", "photo": null},
-    {"id": "elizabeth-liu", "name": "Elizabeth Liu", "role": "Events Coordinator", "year": "2A", "program": "Actuarial Science & Statistics", "photo": null},
-    {"id": "vivian-fang", "name": "Vivian Fang", "role": "Events Coordinator", "year": null, "program": null, "photo": null},
-    {"id": "irfa-azam", "name": "Irfa Azam", "role": "Events Coordinator", "year": null, "program": null, "photo": null}]},
-  {"name": "Admin", "photo": null, "members": [
-    {"id": "jigarjeet-grovera", "name": "Jigarjeet Grovera", "role": "Vice President Administration", "year": "4A", "program": "Math/BBA", "photo": null},
-    {"id": "joanna-li", "name": "Joanna Li", "role": "Mentorship Coordinator", "year": "3A", "program": "Actuarial Science", "photo": null},
-    {"id": "brooke-yang", "name": "Brooke Yang", "role": "Mentorship Coordinator", "year": "3B", "program": "Actuarial Science", "photo": null},
-    {"id": "anika-nickel", "name": "Anika Nickel", "role": "Mentorship Coordinator", "year": "4A", "program": "Actuarial Science", "photo": null},
-    {"id": "hercules-cheng", "name": "Hercules Cheng", "role": "Webmaster", "year": "3A", "program": "Actuarial Science & Statistics", "photo": null}]},
+  {"name": "Presidents", "photo": "images/execs/SeniorExecsFunny.jpg", "members": [
+    {"id": "deeksha-khullar", "name": "Deeksha Khullar", "role": "President", "year": "3B", "program": "Statistics & Actuarial Science", "photo": "images/execs/DeekshaPresidents.jpg"}]},
+  {"name": "Events", "photo": "images/execs/EventTeam.jpg", "members": [
+    {"id": "wendy-yang", "name": "Wendy Yang", "role": "Vice President Events", "year": "4A", "program": "Actuarial Science & Statistics", "photo": "images/execs/WendyEventsVP.jpg"},
+    {"id": "praneeth-balasubramanian", "name": "Praneeth Balasubramanian", "role": "Events Coordinator", "year": "2A", "program": "Actuarial Science", "photo": "images/execs/PraneethEvents.jpg"},
+    {"id": "elizabeth-liu", "name": "Elizabeth Liu", "role": "Events Coordinator", "year": "2A", "program": "Actuarial Science & Statistics", "photo": "images/execs/ElizabethEvents.jpg"},
+    {"id": "vivian-fang", "name": "Vivian Fang", "role": "Events Coordinator", "year": "2A", "program": "AM-SciML", "photo": "images/execs/VivianEvents.jpg"},
+    {"id": "irfa-azam", "name": "Irfa Azam", "role": "Events Coordinator", "year": "2A", "program": "Mathematics", "photo": "images/execs/ErfaEvents.jpg"}]},
+  {"name": "Admin", "photo": "images/execs/AdminTeam.jpg", "members": [
+    {"id": "jigarjeet-grovera", "name": "Jigarjeet Grovera", "role": "Vice President Administration", "year": "4A", "program": "Math/BBA", "photo": "images/execs/JigarjeetAdminVP.jpg"},
+    {"id": "joanna-li", "name": "Joanna Li", "role": "Mentorship Coordinator", "year": "3A", "program": "Actuarial Science", "photo": "images/execs/JoannaMentorship.jpg"},
+    {"id": "brooke-yang", "name": "Brooke Yang", "role": "Mentorship Coordinator", "year": "3B", "program": "Actuarial Science", "photo": "images/execs/BrookeMentorship.jpg"},
+    {"id": "anika-nickel", "name": "Anika Nickel", "role": "Mentorship Coordinator", "year": "4A", "program": "Actuarial Science", "photo": "images/execs/AnikaMentorship.jpg"},
+    {"id": "hercules-cheng", "name": "Hercules Cheng", "role": "Webmaster", "year": "3A", "program": "Actuarial Science & Statistics", "photo": "images/execs/HerculesWebmaster.jpg"}]},
   {"name": "Marketing", "photo": null, "members": [
     {"id": "christina-sun", "name": "Christina Sun", "role": "Vice President Marketing", "year": "2A", "program": "Math/BBA", "photo": null},
     {"id": "alison-trieu", "name": "Alison Trieu", "role": "Publicity Director", "year": "2A", "program": "Actuarial Science & Statistics", "photo": null},

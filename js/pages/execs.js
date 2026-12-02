@@ -9,7 +9,7 @@ const member = m => `
 
 export function render() {
   return `<h2 class="page-h">Meet the execs</h2>
-  <figure class="card figure" style="margin:0 0 24px">${pic(store.site.execGroupPhoto, 'Exec team group photo', 'The full executive team')}<figcaption>The full executive team</figcaption></figure>` +
+  <figure class="card figure" style="margin:0 0 24px">${pic(store.site.execsPagePhoto || store.site.execGroupPhoto, 'Exec team group photo', 'The full executive team')}<figcaption>The full executive team</figcaption></figure>` +
   store.execTeams.map(t => `
     <section class="card team"><div class="team-top">
       ${pic(t.photo, t.name + ' team photo', t.name + ' team photo')}
