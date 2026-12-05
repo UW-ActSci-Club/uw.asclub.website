@@ -1,33 +1,48 @@
 [
-  {"title": "What is actuarial science?", "image": null,
-   "text": "Actuarial science applies mathematical and statistical methods to assess risk in insurance, finance and other industries. Actuaries are risk architects who use data to predict the likelihood of future events and design ways to reduce their financial impact. Insurance is the most common application, with pathways in life and health, property and casualty, pensions and benefits, and enterprise risk. To explore further, talk to your professors, meet our execs at office hours, network at our company events, or try an actuarial co-op.",
+  {"title": "What is actuarial science?", "image": "images/resources/actuarial-science.jpg",
+   "text": "It is the discipline of using quantitative methods to understand, measure, and manage risk across insurance, finance, other industries. Actuaries are essentially \"risk architects\" who help individuals and organizations prepare for uncertainty by understanding potential risks and designing strategies to manage their financial impact. Insurance is the most common application, with pathways in life and health, property and casualty, pensions and benefits, and enterprise risk. To learn more, talk to your professors, meet our execs during office hours, network at company events, or gain first-hand experience through an actuarial co-op!",
    "links": [
      {"label": "Society of Actuaries", "url": "https://www.soa.org"},
      {"label": "Casualty Actuarial Society", "url": "https://www.casact.org"},
      {"label": "Canadian Institute of Actuaries", "url": "https://www.cia-ica.ca"}]},
-  {"title": "Exam study materials", "image": null,
-   "text": "Active club members get exclusive discounts for the Fall 2026 term: Coaching Actuaries (25% off Practice, 50% off Learn Lite + Practice, 70% off Learn Complete + Practice + VEE), ACTEX (20% off Study Guide + Practice) and TIA (100% off Study Guides + Practice for Exam P and Exam FM). To get the Coaching Actuaries and ACTEX codes, sign in, confirm your membership payment and press Request under Programs > Discount codes. The discount can't be combined with the UW code, you must upload proof of enrollment at checkout, and codes can't be shared.",
+  {"title": "Exam study materials", "image": "images/resources/StudyMaterial.jpg",
+    "text": [
+      "UW ActSci Club members exclusive discounts for Winter 2027:",
+      [
+        "TIA: Free Exam P and FM courses! 70% off For Preliminary Exams + Technical Skills Courses",
+        "Coaching Actuaries: 25% off Practice, 50% off Learn + Practice, 70% off Learn + Videos + Practice",
+        "ACTEX: 20% off Study Guide + Practice"
+      ],
+      "Good to know:",
+      [
+        "These Codes must not be shared.",
+        "The club discount code can't be combined with the full-time student discount.",
+        "For CA: Require to upload proof of enrollment at checkout, or otherwise the code won't work."
+      ]
+ ],
    "links": [
-     {"label": "Request discount codes (members)", "url": "#account/programs"},
-     {"label": "TIA: Exam P and FM courses, practice and sample exams", "url": "#"}]},
-  {"title": "Exam P and FM practice", "image": null,
+     {"label": "Request discount codes", "url": "#account/programs"},
+     {"label": "The Infinite Actuary", "url": "https://www.theinfiniteactuary.com/courses"},
+     {"label": "Coaching Actuaries", "url": "https://www.coachingactuaries.com"},
+     {"label": "ACTEX", "url": "https://www.actexlearning.com"}]},
+  {"title": "Exam P and FM practice", "image": "images/resources/ExamP&FM.jpg",
    "text": "Free practice problems with solutions for the first two exams, plus a sample online exam from the SOA.",
    "links": [
-     {"label": "Exam P: practice problems and solutions", "url": "#"},
-     {"label": "Exam FM: practice problems and solutions", "url": "#"},
-     {"label": "SOA sample online exam", "url": "#"}]},
-  {"title": "Calculators", "image": null,
-   "text": "The two calculators most commonly used for the preliminary exams.",
+     {"label": "Exam P: practice problems and solutions", "url": "https://www.soa.org/bravo-search/#/1/exam%20p%20sample%20questions/+/+//-"},
+     {"label": "Exam FM: practice problems and solutions", "url": "https://www.soa.org/bravo-search/#/1/exam%20fm%20sample%20questions/+/+//-"},
+     {"label": "SOA sample online exam", "url": "https://www.soa.org/education/exam-req/syllabus-study-materials/edu-exam-p-online-sample/"}]},
+  {"title": "Calculators", "image": "images/resources/Calculators.jpg",
+   "text": "These are the two calculators most commonly used for preliminary actuarial exams. The BA II Plus is mostly important for Exam FM and Actsc231, while the TI-30XS MultiView is a scientific calculator that is useful across many exams and is also permitted in various university courses. If you're planning to take Exam FM, We highly recommend becoming comfortable with the BA II Plus before exam day. Knowing how to use your calculator efficiently can save valuable time during the exam! If you have any questions about either calculator or need help learning how to use them, don't hesitate to reach out to our execs. We're happy to help!",
    "links": [
-     {"label": "Financial: TI BA II Plus", "url": "#"},
-     {"label": "Scientific: TI-30XS MultiView", "url": "#"}]},
+     {"label": "Financial: BA II Plus", "url": "https://www.staples.ca/products/10702-en-texas-instruments-ti-baii-plus-financial-calculator?CID=PS:GS:CA:::::pla:24402155973&CampaignID=24402155973&gad_source=4&gad_campaignid=24407359139&gbraid=0AAAAAD_dfLrbwNR03MZTxcx4wwXbnz-JK&gclid=CjwKCAiAoL_YBhAnEiwADSU8Es2m2diXeCYZYlL1m_FquYGBIsLoWj9QYFTT8B-RHN2NqAo5vqLV8BoCQWQQAvD_BwE"},
+     {"label": "Scientific: TI-30XS MultiView", "url": "https://www.bestbuy.ca/en-ca/product/ti-30xs-multiview-scientific-calculator/20206976?cmp=seo-20206976"}]},
   {"title": "Academics and course planning", "image": null,
    "text": "Plan your courses ahead, see which UW courses cover SOA and CAS preliminary exam material, and get official support for degree adjustments.",
    "links": [
-     {"label": "Projected course offerings", "url": "#"},
-     {"label": "Course to exam mapping", "url": "#"},
-     {"label": "Academic advising", "url": "#"},
-     {"label": "Statistics and Actuarial Science FAQs", "url": "#"}]},
+     {"label": "Projected course offerings", "url": "https://uwaterloo.ca/academic-calendar/undergraduate-studies/catalog#/programs/HkeH1JRCjh"},
+     {"label": "Course to exam mapping", "url": "https://uwaterloo.ca/statistics-and-actuarial-science/current-undergraduate-students/undergraduate-actuarial-accreditation-pathways"},
+     {"label": "Academic advising", "url": "https://uwaterloo.ca/statistics-and-actuarial-science/undergraduate-studies/academic-advising"},
+     {"label": "Statistics and Actuarial Science FAQs", "url": "https://uwaterloo.ca/statistics-and-actuarial-science/undergraduate-studies/academic-advising/faq-actuarial-science-and-statistics"}]},
   {"title": "Careers and co-op", "image": null,
    "text": "Learn how the SOA, CAS and CIA accreditation pathways work, find tips for landing a co-op and changing your work sequence, and read about ASNA, the annual conference of the Actuarial Students' National Association.",
    "links": [
