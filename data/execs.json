@@ -13,17 +13,17 @@
     {"id": "brooke-yang", "name": "Brooke Yang", "role": "Mentorship Coordinator", "year": "3B", "program": "Actuarial Science", "photo": "images/execs/BrookeMentorship.jpg"},
     {"id": "anika-nickel", "name": "Anika Nickel", "role": "Mentorship Coordinator", "year": "4A", "program": "Actuarial Science", "photo": "images/execs/AnikaMentorship.jpg"},
     {"id": "hercules-cheng", "name": "Hercules Cheng", "role": "Webmaster", "year": "3A", "program": "Actuarial Science & Statistics", "photo": "images/execs/HerculesWebmaster.jpg"}]},
-  {"name": "Marketing", "photo": null, "members": [
-    {"id": "christina-sun", "name": "Christina Sun", "role": "Vice President Marketing", "year": "2A", "program": "Math/BBA", "photo": null},
-    {"id": "alison-trieu", "name": "Alison Trieu", "role": "Publicity Director", "year": "2A", "program": "Actuarial Science & Statistics", "photo": null},
-    {"id": "rayna-cui", "name": "Rayna Cui", "role": "Publicity Director", "year": "2A", "program": "Actuarial Science", "photo": null},
-    {"id": "sam-su", "name": "Sam Su", "role": "Publicity Director", "year": "2A", "program": "Actuarial Science", "photo": null}]},
-  {"name": "Media", "photo": null, "members": [
-    {"id": "ian-dicker", "name": "Ian Dicker", "role": "Vice President Media", "year": "3B", "program": "Actuarial Science & Statistics", "photo": null},
-    {"id": "pedro-da-rosa", "name": "Pedro Da Rosa", "role": "Media Director", "year": "3A", "program": "Math/BBA", "photo": null},
-    {"id": "jason-sun", "name": "Jason Sun", "role": "Media Director", "year": "3B", "program": "Statistics & Actuarial Science", "photo": null},
-    {"id": "alicia-zhang", "name": "Alicia Zhang", "role": "Media Director", "year": "2A", "program": "Mathematics", "photo": null}]},
-  {"name": "Finance", "photo": null, "members": [
-    {"id": "marc-blatter", "name": "Marc Blatter", "role": "Vice President Finance", "year": "4A", "program": "Actuarial Science & Statistics", "photo": null},
-    {"id": "sarah-mei", "name": "Sarah Mei", "role": "Director of Finance", "year": "2A", "program": "Actuarial Science", "photo": null}]}
+  {"name": "Marketing", "photo": "images/execs/MarketingTeam.jpg", "members": [
+    {"id": "christina-sun", "name": "Christina Sun", "role": "Vice President Marketing", "year": "2A", "program": "Math/BBA", "photo": "images/execs/ChristinaMarketingVP.jpg"},
+    {"id": "allison-trieu", "name": "Allison Trieu", "role": "Publicity Director", "year": "2A", "program": "Actuarial Science & Statistics", "photo": "images/execs/AllisonMarketing.jpg"},
+    {"id": "rayna-cui", "name": "Rayna Cui", "role": "Publicity Director", "year": "2A", "program": "Actuarial Science", "photo": "images/execs/RaynaMarketing.jpg"},
+    {"id": "sam-su", "name": "Sam Su", "role": "Publicity Director", "year": "2A", "program": "Actuarial Science", "photo": "images/execs/SamMarketing.jpg"}]},
+  {"name": "Media", "photo" : "images/execs/MediaTeam.jpg", "members": [
+    {"id": "ian-dicker", "name": "Ian Dicker", "role": "Vice President Media", "year": "3B", "program": "Actuarial Science & Statistics", "photo": "images/execs/IanMediaVP.jpg"},
+    {"id": "pedro-da-rosa", "name": "Pedro Da Rosa", "role": "Media Director", "year": "3A", "program": "Math/BBA", "photo": "images/execs/PedroMedia.jpg"},
+    {"id": "jason-sun", "name": "Jason Sun", "role": "Media Director", "year": "3B", "program": "Statistics & Actuarial Science", "photo": "images/execs/JasonMedia.jpg"},
+    {"id": "alicia-zhang", "name": "Alicia Zhang", "role": "Media Director", "year": "2A", "program": "Mathematics", "photo": "images/execs/AliciaMedia.jpg"}]},
+  {"name": "Finance", "photo": "images/execs/FinanceTeam.jpg", "members": [
+    {"id": "marc-blatter", "name": "Marc Blatter", "role": "Vice President Finance", "year": "4A", "program": "Actuarial Science & Statistics", "photo": "images/execs/MarkFinanceVP.jpg"},
+    {"id": "sarah-mei", "name": "Sarah Mei", "role": "Director of Finance", "year": "2A", "program": "Actuarial Science", "photo": "images/execs/SarahFinance.jpg"}]}
 ]

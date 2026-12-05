@@ -21,6 +21,18 @@ function scheduleHTML() {
   return `<ul class="sched">${items}</ul>`;
 }
 
+/** Link under the office hours: opens a picture pop-up if site.json has officeHoursPopup, else goes to the calendar. */
+function officeHoursLink() {
+  const img = store.site.officeHoursPopup;
+  if (!img) return `<p style="margin:.8em 0 0;font-size:.85rem"><a href="#events">See them on the calendar</a></p>`;
+  return `
+    <p style="margin:.8em 0 0;font-size:.85rem"><button type="button" class="linkbtn" popovertarget="ohPop">See the weekly schedule</button></p>
+    <div id="ohPop" popover class="photo-pop">
+      <button type="button" class="x" popovertarget="ohPop" popovertargetaction="hide" aria-label="Close">×</button>
+      ${pic(img, 'Office hours schedule', 'Office hours schedule')}
+    </div>`;
+}
+
 function nextEventCard() {
   const ne = nextEvent();
   if (!ne) return `<section class="card"><h2>Next event</h2><p class="empty">No upcoming events are scheduled yet. Check the calendar soon.</p></section>`;
@@ -56,7 +68,7 @@ export function render() {
       </section>
       <figure class="card figure" style="margin:0">
         ${pic(site.execGroupPhoto, 'Exec team group photo', 'The club executive team')}
-        <figcaption>This year's executive team. <a href="#execs">Meet everyone</a></figcaption>
+        <figcaption>Fall 2026 executive team. <a href="#execs">Meet everyone</a></figcaption>
       </figure>
       <section class="cta">
         <div><h2>Join the club</h2><p><b>Membership is $5 per term and is open to MathSoc members only.</b> It gives you access to club events, programs and exam discounts.</p></div>
@@ -66,7 +78,7 @@ export function render() {
         <h2 id="howH">How membership works</h2>
         <ol class="howstrip">
           <li><b>1. Sign in and register</b>Use your @uwaterloo.ca email on the Account tab. You must be a paid MathSoc member. <a href="${esc(link('mathsoc'))}" target="_blank" rel="noopener noreferrer">Visit the MathSoc website</a> for more information.</li>
-          <li><b>2. Pay $5 per term</b>Pay in cash to an exec, or <a href="${esc(link('wusa'))}" target="_blank" rel="noopener noreferrer">through WUSA</a> and enter your 6-digit confirmation number.</li>
+          <li><b>2. Pay $5 per term</b>Pay cash in person during office hours/events, or <a href="${esc(link('wusa'))}" target="_blank" rel="noopener noreferrer">through WUSA</a> and enter your 6-digit confirmation number.</li>
           <li><b>3. Get started</b>Once paid, join events right away! For WUSA payments, programs and discount codes are locked until we've verified your payment with WUSA, which takes up to two weeks. Want it sooner? Show your receipt at office hours or email it to us.</li>
         </ol>
         <a class="btn" href="#guide">Read the member guide</a>
@@ -74,13 +86,13 @@ export function render() {
       ${nextEventCard()}
     </div>
     <aside class="stack side" aria-label="Quick resources">
-      <section class="card"><h3>Office hours</h3>${scheduleHTML()}
-        <p style="margin:.8em 0 0;font-size:.85rem"><a href="#events">See them on the calendar</a></p></section>
+        <section class="card"><h3>Office hours</h3>${scheduleHTML()}
+        ${officeHoursLink()}</section>
       <section class="card"><h3>Find us</h3>
         <ul class="linklist">
           <li><a href="${esc(site.discord)}">${ICON.discord}Discord</a></li>
           <li><a href="${esc(site.instagram)}">${ICON.instagram}Instagram</a></li>
-          <li><a href="mailto:${esc(site.email)}">${ICON.mail}Email us</a></li>
+          <li><a href="mailto:${esc(site.email)}">${ICON.mail}Email</a></li>
         </ul></section>
       <section class="card"><h3>Key programs</h3>
         <ul class="linklist">

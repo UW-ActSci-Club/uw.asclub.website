@@ -1,25 +1,24 @@
 {
-  "name": "UW ActSci Club",
+  "name": "Actuarial Science Club",
   "organization": "University of Waterloo",
   "tagline": "",
   "bannerImage": "images/banner/actsci-banner-bg.svg",
   "bannerLogo": "images/banner/actsci-logo-mark.svg",
   "execGroupPhoto": "images/execs/exec-group-fall-2026.jpg",
   "execsPagePhoto": "images/execs/execs-page-fall-2026.jpg",
-  "officeHoursImage": null,
+  "officeHoursPopup": "images/general/2026Fall-OfficeHours.jpg",
   "registerUrl": "#account",
-  "discord": "#",
+  "discord": "https://discord.gg/uv7Qzgvpe",
   "instagram": "https://www.instagram.com/uwactsciclub/",
   "email": "asclub.uwaterloo@gmail.com",
   "office": "M3 1003",
   "about": [
-    "The UW ActSci Club is the official student-led organization serving Waterloo's Actuarial Science undergraduate students. It is an organization for students with the common interest of pursuing an actuarial career to come together, network, learn, and improve their UW experience."
-  ],
-  "aboutListIntro": "As UW ActSci Club, we:",
+    "The UW ActSci Club is the official student-led organization serving Waterloo's Mathematics undergraduate students. It brings together students who share an interest in pursuing an actuarial career to connect, learn, and make the most of their UW experience. Feel free to stop by our office (M3 1003) during office hours to meet our executive team! We're always happy to chat, answer questions, and share advice on courses, actuarial exams, and co-op opportunities. Whether you're just getting started or looking to get more involved, We look forward to seeing you at our upcoming events!"],
+  "aboutListIntro": "At UW ActSci Club, we:",
   "aboutList": [
-    "Host social events, information sessions, and networking opportunities",
-    "Operate a mentorship program to connect new and experienced members",
-    "Offer discount codes for Coaching Actuaries and ACTEX study materials"
+    "Host networking opportunities, academic sessions, and social events",
+    "Operate a mentorship program connecting new and experienced students",
+    "Offer exclusive discounts on actuarial exam study materials from The Infinite Actuary, Coaching Actuaries, and ACTEX"
   ],
-  "footer": "© 2026 UW ActSci Club"
+  "footer": "© 2027 UW ActSci Club"
 }

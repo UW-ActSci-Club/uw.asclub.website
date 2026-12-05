@@ -217,3 +217,10 @@ footer{max-width:1400px;margin:10px auto 0;padding:24px;color:var(--muted);font-
 .howstrip b{display:block;font-family:var(--head);margin-bottom:2px}
 @media(max-width:700px){.howstrip{grid-template-columns:1fr}}
 .guide .bullets li,.guide .gd-steps li,.guide .gd-q p{max-width:none}
+
+/* picture pop-up (native popover: Esc or a click outside closes it) */
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--focus);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer}
+.photo-pop{border:0;padding:52px 12px 12px;border-radius:12px;background:#fff;max-width:min(94vw,1000px);max-height:92vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.photo-pop::backdrop{background:rgba(15,27,61,.55)}
+.photo-pop img{display:block;max-width:100%;height:auto;border-radius:8px}
+.photo-pop .x{position:absolute;top:8px;right:8px}
