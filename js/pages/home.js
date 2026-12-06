@@ -79,7 +79,7 @@ export function render() {
         <ol class="howstrip">
           <li><b>1. Sign in and register</b>Use your @uwaterloo.ca email on the Account tab. You must be a paid MathSoc member. <a href="${esc(link('mathsoc'))}" target="_blank" rel="noopener noreferrer">Visit the MathSoc website</a> for more information.</li>
           <li><b>2. Pay $5 per term</b>Pay cash in person during office hours/events, or <a href="${esc(link('wusa'))}" target="_blank" rel="noopener noreferrer">through WUSA</a> and enter your 6-digit confirmation number.</li>
-          <li><b>3. Get started</b>Once paid, join events right away! For WUSA payments, programs and discount codes are locked until we've verified your payment with WUSA, which takes up to two weeks. Want it sooner? Show your receipt at office hours or email it to us.</li>
+          <li><b>3. Get started</b>Once paid, join events right away! For online payments, programs and discount codes are locked until your payment is verified (approximately two weeks). Want it sooner? Show your receipt at office hours or email it to us.</li>
         </ol>
         <a class="btn" href="#guide">Read the member guide</a>
       </section>
