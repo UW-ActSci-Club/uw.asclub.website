@@ -2,9 +2,9 @@
   {"title": "What is actuarial science?", "image": "images/resources/actuarial-science.jpg",
    "text": "It is the discipline of using quantitative methods to understand, measure, and manage risk across insurance, finance, other industries. Actuaries are essentially \"risk architects\" who help individuals and organizations prepare for uncertainty by understanding potential risks and designing strategies to manage their financial impact. Insurance is the most common application, with pathways in life and health, property and casualty, pensions and benefits, and enterprise risk. To learn more, talk to your professors, meet our execs during office hours, network at company events, or gain first-hand experience through an actuarial co-op!",
    "links": [
-     {"label": "Society of Actuaries", "url": "https://www.soa.org"},
-     {"label": "Casualty Actuarial Society", "url": "https://www.casact.org"},
-     {"label": "Canadian Institute of Actuaries", "url": "https://www.cia-ica.ca"}]},
+     {"label": "Society of Actuaries (SOA)", "url": "https://www.soa.org"},
+     {"label": "Casualty Actuarial Society (CAS)", "url": "https://www.casact.org"},
+     {"label": "Canadian Institute of Actuaries (CIA)", "url": "https://www.cia-ica.ca"}]},
   {"title": "Exam study materials", "image": "images/resources/StudyMaterial.jpg",
     "text": [
       "UW ActSci Club members exclusive discounts for Winter 2027:",
@@ -25,7 +25,7 @@
      {"label": "The Infinite Actuary", "url": "https://www.theinfiniteactuary.com/courses"},
      {"label": "Coaching Actuaries", "url": "https://www.coachingactuaries.com"},
      {"label": "ACTEX", "url": "https://www.actexlearning.com"}]},
-  {"title": "Exam P and FM practice", "image": "images/resources/ExamP&FM.jpg",
+  {"title": "Exam P and FM practice", "image": "images/resources/exam-p-vs-fm.jpg",
    "text": "Free practice problems with solutions for the first two exams, plus a sample online exam from the SOA.",
    "links": [
      {"label": "Exam P: practice problems and solutions", "url": "https://www.soa.org/bravo-search/#/1/exam%20p%20sample%20questions/+/+//-"},
@@ -36,26 +36,29 @@
    "links": [
      {"label": "Financial: BA II Plus", "url": "https://www.staples.ca/products/10702-en-texas-instruments-ti-baii-plus-financial-calculator?CID=PS:GS:CA:::::pla:24402155973&CampaignID=24402155973&gad_source=4&gad_campaignid=24407359139&gbraid=0AAAAAD_dfLrbwNR03MZTxcx4wwXbnz-JK&gclid=CjwKCAiAoL_YBhAnEiwADSU8Es2m2diXeCYZYlL1m_FquYGBIsLoWj9QYFTT8B-RHN2NqAo5vqLV8BoCQWQQAvD_BwE"},
      {"label": "Scientific: TI-30XS MultiView", "url": "https://www.bestbuy.ca/en-ca/product/ti-30xs-multiview-scientific-calculator/20206976?cmp=seo-20206976"}]},
-  {"title": "Academics and course planning", "image": null,
-   "text": "Plan your courses ahead, see which UW courses cover SOA and CAS preliminary exam material, and get official support for degree adjustments.",
+  {"title": "Academics and course planning", "image": "images/resources/academics.jpg",
+   "text": "Plan your courses ahead, see which UW courses cover SOA and CAS preliminary exam material. Check out below for official support about degree adjustments and course planning.",
    "links": [
-     {"label": "Projected course offerings", "url": "https://uwaterloo.ca/academic-calendar/undergraduate-studies/catalog#/programs/HkeH1JRCjh"},
+     {"label": "Projected course offerings", "url": "https://docs.google.com/spreadsheets/d/1dwNkIXLJ--wmm8yo5Myd9twX3B8Av_M_/edit?usp=sharing&ouid=107951560902974884981&rtpof=true&sd=true"},
      {"label": "Course to exam mapping", "url": "https://uwaterloo.ca/statistics-and-actuarial-science/current-undergraduate-students/undergraduate-actuarial-accreditation-pathways"},
      {"label": "Academic advising", "url": "https://uwaterloo.ca/statistics-and-actuarial-science/undergraduate-studies/academic-advising"},
-     {"label": "Statistics and Actuarial Science FAQs", "url": "https://uwaterloo.ca/statistics-and-actuarial-science/undergraduate-studies/academic-advising/faq-actuarial-science-and-statistics"}]},
-  {"title": "Careers and co-op", "image": null,
-   "text": "Learn how the SOA, CAS and CIA accreditation pathways work, find tips for landing a co-op and changing your work sequence, and read about ASNA, the annual conference of the Actuarial Students' National Association.",
+     {"label": "Academic Calendar", "url": "https://uwaterloo.ca/academic-calendar/undergraduate-studies/catalog#/programs/HkeH1JRCjh"}]},
+  {"title": "Careers and co-op", "image": "images/resources/careers.jpg",
+   "text": "Learn how the SOA, CAS and CIA accreditation pathways work. Attending to networking events, participating in case competitions and resume critique increase your chance of landing a coop. Read more about ASNA, the annual conference of the Actuarial Students' National Association.",
    "links": [
-     {"label": "Accreditation pathways: SOA, CAS and CIA", "url": "#"},
-     {"label": "CIA info session slides", "url": "#"},
-     {"label": "Co-op resources from the CEE Hub", "url": "#"},
-     {"label": "ASNA", "url": "#"},
-     {"label": "Book a resume critique", "url": "#programs/resume"}]},
-  {"title": "Event slides", "image": null,
-   "text": "Missed an event? Slides from past sessions are collected here.",
+     {"label": "SOA Accreditation pathways", "url": "https://www.soa.org/education/exam-req/edu-asa-req/"},
+     {"label": "CAS Accreditation pathways", "url": "https://www.casact.org/credential-requirements"},
+     {"label": "CIA info session slides", "url": "https://drive.google.com/file/d/14JZYKnEj29ZEE-4iJKrYfzOXgM_gy8le/view?ths=true"},
+     {"label": "ASNA", "url": "https://anea-asna.ca/home/"},
+     {"label": "Book a resume critique", "url": "#programs/resume"},
+     {"label":"External job offer", "url":"https://uwaterloo.ca/co-operative-education/find-job/external"},
+     {"label":"Changing Co-op Sequence", "url":"https://uwaterloo.ca/co-operative-education/resources/sequence-change"}]},
+  {"title": "Event slides", "image": "images/resources/event-food.jpg",
+   "text": "Missed an event? Unfortunately the food is gone but you may still access the slides from past sessions here. (Come to our events to get free food and drinks :)",
    "links": [
-     {"label": "Case Comp 101 (June 30, 2026)", "url": "#"},
-     {"label": "ASNA 2027 info session (Oct 7, 2026)", "url": "#"},
-     {"label": "BOT Spring 2026 (May 25, 2026)", "url": "#"},
-     {"label": "BOT F26 presentation (Sept 28, 2026)", "url": "#"}]}
+     {"label": "EOT Fall 2026 (Dec 02, 2026)", "url": "https://docs.google.com/presentation/d/1tm0Bq2BgpbQECJjldPifQ4ADqBgQvw0mx1ePYvfH3wQ/edit?usp=sharing"},
+     {"label": "Actuarial 101 (Nov 12, 2026)", "url": "https://docs.google.com/presentation/d/1f8CYmhhXeXPumQB-jiILQ6lW0MKQbVS8Vv4ALJU_720/edit?usp=sharing"},
+     {"label": "Coaching Actuaries (Oct 29, 2026)", "url": "https://drive.google.com/file/d/1KEkBcPK68UobMQJhPIQvRjpNuo91_XPj/view?usp=sharing"},
+     {"label": "ASNA 2027 info session (Oct 7, 2026)", "url": "https://drive.google.com/file/d/1e7_BlHlF9doyyHxYxGtTngHf3aLwfD2v/view?usp=sharing"},
+     {"label": "BOT F26 presentation (Sep 28, 2026)", "url": "https://docs.google.com/presentation/d/1cSfeL7TQ3H85gZG9hcLq_WE7OMs1VBr-3A_qzE8vo2Q/edit?usp=sharing"}]}
 ]
