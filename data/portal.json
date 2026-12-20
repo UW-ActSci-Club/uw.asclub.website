@@ -3,7 +3,7 @@
     "season": "Winter",
     "year": 2027
   },
-  "emailListTerms": 3,
+  "emailListTerms": 4,
   "mentorMaxMentees": 3,
   "checkInOpensMinutesBefore": 30,
   "years": [
@@ -152,8 +152,11 @@
     "Statistics",
     "Double Degree",
     "Mathematics & Business",
+    "FARM",
+    "Math Finance",
     "Data Science",
     "Software Engineering",
-    "Computer Science"
+    "Computer Science",
+    "Other"
   ]
 }
