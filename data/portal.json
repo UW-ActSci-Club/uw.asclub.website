@@ -3,9 +3,9 @@
     "season": "Winter",
     "year": 2027
   },
-  "emailListTerms": 4,
+  "emailListTerms": 3,
   "mentorMaxMentees": 3,
-  "checkInOpensMinutesBefore": 15,
+  "checkInOpensMinutesBefore": 30,
   "years": [
     "1A",
     "1B",
@@ -16,8 +16,7 @@
     "4A",
     "4B",
     "5A",
-    "5B",
-    "Graduate"
+    "5B"
   ],
   "credentials": {
     "designations": [
@@ -34,86 +33,127 @@
       "SOA (ASA)": [
         "P",
         "FM",
-        "SRM",
         "FAM",
+        "SRM",
         "PA",
         "ASTAM",
         "ALTAM",
-        "ATPA",
-        "FAP"
+        "PAF Mod",
+        "ASF Mod",
+        "ATPA Asmt",
+        "FAP Crse"
       ],
       "SOA (FSA)": [
-        "LPM",
-        "LFM",
-        "LAM",
-        "GHDP",
-        "GHVR",
-        "GHRM",
-        "CFEFD",
-        "SDM",
-        "ERM",
-        "QFIQF",
-        "QFIPM",
-        "QFIIRM",
-        "RETDA",
-        "RETFR",
-        "RETRP"
+        "CFE101",
+        "CFE201",
+        "GH101",
+        "GH201-U",
+        "GH201-C",
+        "GH301",
+        "GI101",
+        "GI201",
+        "GI301",
+        "GI302",
+        "ILA101",
+        "ILA201-U",
+        "ILA201-C",
+        "INV101",
+        "INV201",
+        "RET101",
+        "RET201",
+        "RET301",
+        "CP311",
+        "CP312",
+        "CP321",
+        "CP341",
+        "CP351"
       ],
       "CAS (ACAS)": [
-        "P",
-        "FM",
+        "Exam 1",
+        "Exam 2",
+        "DISC RM",
+        "DISC IA",
+        "DISC DA",
         "MAS-I",
         "MAS-II",
         "Exam 5",
-        "Exam 6",
-        "PCPA",
-        "DISCs"
+        "PCPA Exam",
+        "PCPA Project",
+        "Exam 6C",
+        "Exam 6U",
+        "Exam 6I"
       ],
       "CAS (FCAS)": [
         "Exam 7",
         "Exam 8",
         "Exam 9"
       ],
-      "CIA / Other": [
+      "CIA": [
+        "ACIA Mod 1",
+        "ACIA Mod 2",
         "ACIA Capstone",
         "FCIA Mod 1",
         "FCIA Mod 2",
-        "FCIA Capstone",
-        "IFM"
+        "Exam F1FIE",
+        "Exam F2FIE",
+        "Exam F3FIE",
+        "Exam F3BNK",
+        "Exam F1GB",
+        "Exam F2GB",
+        "Exam F3GB",
+        "Exam F1ILA",
+        "Exam F2ILA",
+        "Exam F3ILA",
+        "Exam F1PC",
+        "Exam F2PC",
+        "Exam F3PC",
+        "Exam F1RET",
+        "Exam F2RET",
+        "Exam F3RET"
       ]
     }
   },
   "mentorInterests": [
     "Life",
-    "Pension",
-    "Health",
+    "Health & Group Benefits",
     "P&C",
+    "Reinsurance",
     "Consulting",
+    "Brokerage",
+    "Pensions",
     "Insurtech"
   ],
   "interests": [
     "Life",
-    "Pension",
-    "Health",
+    "Health & Group Benefits",
     "P&C",
+    "Reinsurance",
     "Consulting",
+    "Brokerage",
+    "Pensions",
     "Insurtech"
   ],
   "skills": [
+    "Excel",
+    "VBA",
+    "R",
+    "SQL",
+    "Python",
+    "SAS",
     "Axis",
     "MG-ALFA",
     "Pathwise",
-    "Excel",
-    "R",
-    "SQL",
-    "SAS",
-    "Python"
+    "Power BI",
+    "Tableau"
   ],
   "programs": [
+    "Honours Math",
     "Actuarial Science",
     "Statistics",
-    "Honours Math",
     "Double Degree",
-    "Other"
+    "Mathematics & Business",
+    "Data Science",
+    "Software Engineering",
+    "Computer Science"
   ]
 }

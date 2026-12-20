@@ -5,7 +5,7 @@ import { esc, chips } from './ui.js';
 /** Which program(s) of study: select all that apply. */
 export const programField = (ctx, p = {}) => `<div class="field"><span class="lbl">Program <span class="req">*</span></span><div class="hint">Select all that apply</div>${chips('programs', ctx.portal.programs, p.programs || [])}</div>`;
 
-export const MAX_COOPS = 8;
+export const MAX_COOPS = 6;
 
 /** Old accounts only have one "name" box: split it on the first space so the new boxes aren't empty. */
 export function splitName(p = {}) {
@@ -41,13 +41,13 @@ export function experienceFields(ctx, p = {}) {
     <div class="field"><span class="lbl">Interests <span class="hint">(optional)</span></span><div class="hint">Select all that apply</div>
       ${chips('interests', ctx.portal.interests, p.interests || [])}
       <input name="otherInterest" type="text" maxlength="100" placeholder="Other (type your own)" aria-label="Other interest" value="${esc(p.otherInterest || '')}" style="margin-top:8px"></div>
-    <div class="field"><label for="f-coopn">Actuarial co-ops so far <span class="hint">(optional)</span></label>
+    <div class="field"><label for="f-coopn">Co-op/internship so far <span class="hint">(optional)</span></label>
       <select id="f-coopn" name="coopCount" data-coop-count>${coopCountOptions(n)}</select>
       <div data-coop-rows class="coop-rows">${Array.from({ length: n }, (_, i) => coopRow(coops[i], i)).join('')}</div>
       <small data-coop-hint class="${n ? '' : 'hidden'}">Fill in whatever you like for each co-op (start month, company, role). Any part can be left blank.</small></div>
     <div class="field"><label for="f-coop">Other experience <span class="hint">(optional)</span></label>
       <textarea id="f-coop" name="coopExperience" maxlength="1000" placeholder="Research, case competitions, non-actuarial co-ops…">${esc(p.coopExperience || '')}</textarea></div>
-    <div class="field"><span class="lbl">Skills <span class="hint">(optional)</span></span><div class="hint">Software and tools you can use</div>
+    <div class="field"><span class="lbl">Technical skills <span class="hint">(optional)</span></span><div class="hint">Software and tools you can use</div>
       ${chips('skills', ctx.portal.skills, p.skills || [])}</div>`;
 }
 
