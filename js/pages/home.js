@@ -71,7 +71,7 @@ export function render() {
         <figcaption>Fall 2026 executive team. <a href="#execs">Meet everyone</a></figcaption>
       </figure>
       <section class="cta">
-        <div><h2>Join the club</h2><p><b>Membership is $5 per term and is open to MathSoc members only.</b> It gives you access to club events, programs and exam discounts.</p></div>
+        <div><h2>Join the club</h2><p><b>Membership is $5 per term and is open to MathSoc members only.</b> It gives you access to club events, programs and study-material discounts.</p></div>
         <a class="btn primary" href="${esc(site.registerUrl)}">Register now</a>
       </section>
       <section class="card" aria-labelledby="howH">
@@ -98,6 +98,7 @@ export function render() {
         <ul class="linklist">
           <li><a href="#programs/mentorship">${ICON.star}Mentorship</a></li>
           <li><a href="#programs/resume">${ICON.star}Resume critique</a></li>
+          <li><a href="#programs/resume">${ICON.star}Mock interviews</a></li>
           <!-- OPG switched off for now: <li><a href="#programs/opg">Out Performance Games</a></li> -->
         </ul></section>
     </aside>

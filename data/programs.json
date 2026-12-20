@@ -2,18 +2,19 @@
   "mentorship": {
     "title": "Mentorship",
     "text": [
-      "Get paired with an experienced upper-year student who can share insights from their co-op experiences, actuarial exams journey, and career development. The program kicks off with a Mentorship Kick-Off event, followed by a midterm check-in and a wrap-up event. Throughout the term, pairs are encouraged to meet independently, building a meaningful connection and a supportive learning environment.",
-      "We are looking for both who want a mentor and volunteer mentors.",
-      "Mentorship is open to paid members of the current term. Sign in to your account, open the Programs tab and choose mentor/mentee. You will be matched shortly after!"],
+      "Get paired with an experienced upper-year student who can share insights from their co-op experiences, actuarial exams journey, and career development.", 
+      "The program kicks off with a Mentorship Kick-Off event, followed by a midterm check-in and a wrap-up event. Throughout the term, pairs are encouraged to meet independently, build a meaningful connection and a supportive learning environment.",
+      "For those who are interested in being mentees or volunteering as mentors, please register before the deadline!",
+      "Mentorship is restricted to paid members of the current term. Sign in to your account, open the \"Programs\" tab and choose mentor/mentee. You will be matched shortly after!"],
     "buttonLabel": "Sign up in your account",
     "participantUrl": "#account/programs", "volunteerUrl": "#"
   },
   "resume": {
-    "title": "Resume critique",
+    "title": "Resume Critique & Mock Interviews",
     "text": [
-      "Submit your resume and get written feedback from an exec or alumnus within a week, or come to a Resume Critique session for a live one-on-one review.",
-      "Reviewers are always welcome: you do not need to be a working actuary, only to know what a strong resume looks like.",
-      "Resume critique is open to paid members of the current term. Sign in to your account, open the Programs tab and submit a link to your resume to request feedback."],
+      "Submit your resume and get a written or live one-on-one virtual feedback from an exec within a week. You can also request a mock interview with an exec to practice your interview skills and receive feedback.",
+      "Volunteer are always welcome: you need not to be pursuing a career in actuarial science, only to know what a strong resume and interview look like.",
+      "Resume critique and mock interviews are only open to paid members of the current term. Sign in to your account, open the \"Programs\" tab and submit a link of your resume to request feedback and/or a mock interview."],
     "buttonLabel": "Submit your resume in your account",
     "participantUrl": "#account/programs", "volunteerUrl": "#"
   },

@@ -1,40 +1,40 @@
 {
   "title": "Member guide",
-  "intro": "Everything about having an account with the club: how to sign up, what it gets you, how paying works and how we verify WUSA payments. Membership costs $5 per term and is open to MathSoc members only. Anyone can read this page, but you need an account to take part.",
+  "intro": "Everything about having an account with the club: how to sign up, how paying works, how we verify WUSA payments, what programs are available, exam discount codes, and more. This page is open to the public, though interactive features require an account, and programs and resources are limited to paid members.",
   "steps": [
     {
       "title": "Sign in",
-      "text": "Open the Account tab and sign in with your @uwaterloo.ca email. We email you a one-time code, so there's no password to remember. Membership is for MathSoc members only."
+      "text": "Open the Account tab and enter your @uwaterloo.ca email. We'll send you a one-time 8-digit sign-in code (check your spam folder if it doesn't arrive). There's no password: you sign in with a new code each time."
     },
     {
       "title": "Register for the term",
-      "text": "Fill in your name, year, program and work term status. Everything else (interests, co-ops, skills, contact details, exams) is optional and can be edited whenever you like. A new term means a new one-click renewal. Your details carry over."
+      "text": "Fill in your name, year, program and term status. Everything else (interests, co-ops, skills, exams, contact details) is optional and can be edited whenever you like. A new term means a new one-click renewal. Your details carry over."
     },
     {
       "title": "Pay $5 for the term",
-      "text": "Pay in cash at the club office or to an exec at an event, or pay through WUSA and enter the 6-digit confirmation number on your Account page. Details below."
+      "text": "Whether in cash at the club office during office hours or to an exec at an event, or pay through WUSA and enter the 6-digit confirmation number on your Account page. Details for online payment below."
     },
     {
       "title": "Use your membership",
-      "text": "Sign in to events on your phone or with the door QR code, join mentorship, resume critique and mock interviews, and request exam discount codes."
+      "text": "Once the payment is processed, you are all set! Now you can register for events on your phone/website through your account, join our mentorship program, resume critique and mock interviews, and request exam discount codes."
     }
   ],
   "access": {
     "head": [
       "",
-      "Registered, not paid",
-      "WUSA, awaiting verification",
-      "Paid"
+      "Registered/not paid",
+      "WUSA awaiting verification",
+      "Verified paid member"
     ],
     "rows": [
       [
-        "Browse events, resources and execs (no account needed)",
+        "Browse website including events and resources (no account needed)",
         true,
         true,
         true
       ],
       [
-        "Sign in to events (phone or door QR code)",
+        "Register for events (phone or door QR code)",
         false,
         true,
         true
@@ -58,10 +58,10 @@
       "id": "paying",
       "title": "Paying for your membership",
       "paragraphs": [
-        "Membership is $5 per term, for MathSoc members only. There are two ways to pay. Either way, an exec is the one who finally marks you as paid, and your Account page always shows where you're at."
+        "Membership is $5 per term, for MathSoc members only. There are 2 ways to pay. Either way, an exec is the one who finally marks you as paid. If you are unsure what status you are in, you can go to the Account page and check under Membership."
       ],
       "bullets": [
-        "Cash: pay at the club office or to an exec at an event. Your account shows Awaiting payment until they mark you as paid, which usually takes a moment.",
+        "Cash: pay at the club office or to an exec at an event. Your account shows Awaiting payment until they mark you as paid, which should happen quickly.",
         "WUSA: pay through WUSA, then enter the 6-digit confirmation number from your receipt under My membership. Your account shows Awaiting confirmation, and you can join events right away while we verify the payment."
       ],
       "linkKeys": ["wusa"]
@@ -75,7 +75,7 @@
       ],
       "bullets": [
         "Every two weeks the club receives a list of payments from WUSA. Execs check your confirmation number against it. If it's there, you're marked paid and programs and discount codes unlock.",
-        "Want it verified sooner? Show your receipt at office hours or email a screenshot to the club, and an exec can mark you as paid straight away.",
+        "Want to get verified sooner? Show your receipt at office hours or email a screenshot to the club, and an exec can mark you as paid straight away.",
         "If we can't verify your payment, or the same confirmation number is on another account, your account is flagged and event sign-in is paused until an exec sorts it out. Email the club or come to office hours to show your receipt in person. This is usually a typo, so double-check the number you enter."
       ]
     },
@@ -86,18 +86,20 @@
         "Your Account page is where you manage everything about your membership."
       ],
       "bullets": [
-        "Membership: this term's payment status and your history.",
+        "Membership: this term's payment status and your registration history.",
         "Events attended: a record of the events you signed in to.",
         "Your details: first and last name, year, program, work term status and dietary restrictions. Execs use these for event planning and food orders.",
-        "Tell us more: interests, actuarial co-ops, skills, contact details, credentials and exams. This is optional and is shown in the member directory, which only signed-in members can see. You can switch the directory off any time.",
-        "Programs: your mentorship, resume critique and mock interview sign-ups, plus exam discount codes for paid members."
+        "Tell us more: help other members get to know you! Add your interests, co-ops and internships, skills, exams and credentials. It's optional, but a full profile makes it much easier for classmates to find you for study groups and networking. Only signed-in members can see the directory, and you can hide your profile any time.",
+        "Events: show a list of upcoming events and register for them.",
+        "Programs: your mentorship, resume critique and mock interview sign-ups, plus exam discount codes for paid members.",
+        "Member directory: a list of all members and their profiles (where you find your buddys!). It shows each person's name, year, and anything they chose to share."
       ]
     },
     {
       "id": "codes",
       "title": "Exam discount codes",
       "paragraphs": [
-        "Paid members can get discount codes for exam study materials. Open Programs under your account and press Request next to the code you want. The code shows up right away, and the club keeps a record of who asked for each one. Please don't share codes."
+        "Paid members can get discount codes for exam study materials. Open Programs under your account and press Request next to the code you want. The code shows up right away, and the club keeps a record of who asked for each one. Codes must not be shared."
       ]
     },
     {
@@ -106,7 +108,7 @@
       "bullets": [
         "Other members only see what you add under Tell us more, and only if the directory switch is on.",
         "Execs can see your registration details and your attendance. Only execs see payment details.",
-        "Accounts from old terms are cleared out periodically. You can also ask the club to delete your account from your Account page."
+        "Accounts from old terms are cleared out periodically. You delete your account permanently by clicking \"Request account deletion\" under my membership."
       ]
     }
   ],
@@ -117,7 +119,7 @@
     },
     {
       "q": "I entered the wrong number.",
-      "a": "Email the club with your receipt, or show it at office hours, and an exec will fix it. Please check the number before you submit it."
+      "a": "Email the club with your receipt, or show it at office hours, and an exec will fix it. Please double-check the number before you submit it."
     },
     {
       "q": "My account says Under review.",
@@ -129,7 +131,7 @@
     },
     {
       "q": "Who can join?",
-      "a": "Any MathSoc member is eligible for ActSci Club. Unless opted out, all students in the Math Faculty are considered MathSoc members."
+      "a": "Any MathSoc member is eligible for ActSci Club. Unless opted out, all students in the Math Faculty are considered MathSoc members. If you are not a MathSoc member, you can join by first paying MathSoc, then paying the $5 club fee."
     }
   ]
 }

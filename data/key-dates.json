@@ -1,13 +1,18 @@
 [
   {"title": "Fall Classes Begin", "start": "2026-09-09"},
+  {"title": "Office hours begin", "start": "2026-09-14"},
+  {"title": "Round 1 resume critique submissions", "start": "2026-09-21"},
+  {"title": "Mentorship program applications open", "start": "2026-09-28"},
   {"title": "Mentorship program applications due", "start": "2026-10-04"},
   {"title": "Round 2 resume critique submissions", "start": "2026-10-07"},
   {"title": "Reading week", "start": "2026-10-12", "end": "2026-10-16", "pausesOfficeHours": true},
   {"title": "Fall Classes End", "start": "2026-12-08"},
+  
   {"title": "Winter classes begin", "start": "2027-01-11"},
   {"title": "Office hours resume", "start": "2027-01-18"},
   {"title": "Reading week", "start": "2027-02-15", "end": "2027-02-19", "pausesOfficeHours": true},
   {"title": "Winter classes End", "start": "2027-04-09"},
+  
   {"title": "Spring Classes Begin", "start": "2027-05-10"},
   {"title": "Spring Classes End", "start": "2027-08-05"}
 ]
