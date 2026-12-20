@@ -1,10 +1,10 @@
 {
   "title": "Member guide",
-  "intro": "Everything about having an account with the club: how to sign up, how paying works, how we verify WUSA payments, what programs are available, exam discount codes, and more. This page is open to public, but the functionality requires an account to access, and limited to the paid members.",
+  "intro": "Everything about having an account with the club: how to sign up, how paying works, how we verify WUSA payments, what programs are available, exam discount codes, and more. This page is open to the public, though interactive features require an account, and programs and resources are limited to paid members.",
   "steps": [
     {
       "title": "Sign in",
-      "text": "Open the Account tab and enter your @uwaterloo.ca email. We'll send you an 8-digit sign-in code (check your spam folder if it doesn't arrive). There's no password: you sign in with a new code each time."
+      "text": "Open the Account tab and enter your @uwaterloo.ca email. We'll send you a one-time 8-digit sign-in code (check your spam folder if it doesn't arrive). There's no password: you sign in with a new code each time."
     },
     {
       "title": "Register for the term",
@@ -16,7 +16,7 @@
     },
     {
       "title": "Use your membership",
-      "text": "Once the payment is processed, you are all set! Now you can register for events on your phone/website in the account, join our mentorship program, resume critique and mock interviews, and request exam discount codes."
+      "text": "Once the payment is processed, you are all set! Now you can register for events on your phone/website through your account, join our mentorship program, resume critique and mock interviews, and request exam discount codes."
     }
   ],
   "access": {
@@ -86,7 +86,7 @@
         "Your Account page is where you manage everything about your membership."
       ],
       "bullets": [
-        "Membership: this term's payment status and your registrationhistory.",
+        "Membership: this term's payment status and your registration history.",
         "Events attended: a record of the events you signed in to.",
         "Your details: first and last name, year, program, work term status and dietary restrictions. Execs use these for event planning and food orders.",
         "Tell us more: help other members get to know you! Add your interests, co-ops and internships, skills, exams and credentials. It's optional, but a full profile makes it much easier for classmates to find you for study groups and networking. Only signed-in members can see the directory, and you can hide your profile any time.",
@@ -131,7 +131,7 @@
     },
     {
       "q": "Who can join?",
-      "a": "Any MathSoc member is eligible for ActSci Club. Unless opted out, all students in the Math Faculty are considered MathSoc members. If you are not a MathSoc member, you can join by first paying the MathSoc then paying the $5 club fee."
+      "a": "Any MathSoc member is eligible for ActSci Club. Unless opted out, all students in the Math Faculty are considered MathSoc members. If you are not a MathSoc member, you can join by first paying MathSoc, then paying the $5 club fee."
     }
   ]
 }
